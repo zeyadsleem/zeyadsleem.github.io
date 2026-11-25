@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Zeyad Sleem — Systems &amp; Full-Stack Engineer</title>
+		<meta
+			name="description"
+			content="Zeyad Sleem is a Systems & Full-Stack Engineer building resilient Go backends, edge-first TypeScript web applications, and the Arabic CS Library."
+		/>
+		<meta name="author" content="Zeyad Sleem" />
+		<meta name="theme-color" content="#090B0E" />
+
+		<!-- Open Graph -->
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="Zeyad Sleem — Systems & Full-Stack Engineer" />
+		<meta
+			property="og:description"
+			content="Resilient Go services, edge-first SvelteKit & Next.js apps, and open Arabic computer science infrastructure."
+		/>
+		<meta property="og:url" content="https://zeyadsleem.github.io/" />
+		<meta property="og:image" content="https://avatars.githubusercontent.com/u/65178857?v=4" />
+
+		<!-- Twitter -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:creator" content="@zeyadsleem" />
+		<meta name="twitter:title" content="Zeyad Sleem — Systems & Full-Stack Engineer" />
+		<meta
+			name="twitter:description"
+			content="Resilient Go services, edge-first SvelteKit & Next.js apps, and open Arabic computer science infrastructure."
+		/>
+
+		<link rel="icon" href="%sveltekit.assets%/favicon.svg" type="image/svg+xml" />
+		<link rel="manifest" href="%sveltekit.assets%/manifest.webmanifest" />
+
+		<!-- Typography -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+
+		<!-- Prevent theme & direction FOUC -->
+		<script>
+			(function () {
+				try {
+					var savedTheme = localStorage.getItem('zs_theme');
+					var theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'dark';
+					document.documentElement.setAttribute('data-theme', theme);
+					var metaTheme = document.querySelector('meta[name="theme-color"]');
+					if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#090B0E' : '#F6F5F0');
+
+					var params = new URLSearchParams(window.location.search);
+					var paramLang = params.get('lang');
+					var savedLang = localStorage.getItem('zs_locale');
+					var lang = paramLang === 'ar' || paramLang === 'en' ? paramLang : savedLang === 'ar' ? 'ar' : 'en';
+					document.documentElement.lang = lang;
+					document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+				} catch (_) {}
+			})();
+		</script>
+
+		<!-- Structured Data -->
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "Person",
+				"name": "Zeyad Sleem",
+				"alternateName": "زياد سليم",
+				"url": "https://zeyadsleem.github.io/",
+				"image": "https://avatars.githubusercontent.com/u/65178857?v=4",
+				"jobTitle": "Systems & Full-Stack Software Engineer",
+				"email": "mailto:zeyadsleem1@gmail.com",
+				"address": {
+					"@type": "PostalAddress",
+					"addressCountry": "EG"
+				},
+				"sameAs": ["https://github.com/zeyadsleem", "https://x.com/zeyadsleem"],
+				"knowsAbout": [
+					"Go",
+					"TypeScript",
+					"SvelteKit",
+					"Next.js",
+					"PostgreSQL",
+					"Cloudflare Workers",
+					"Drizzle ORM",
+					"Distributed Systems",
+					"RTL Web Engineering"
+				]
+			}
+		</script>
+		%sveltekit.head%
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
+</html>
