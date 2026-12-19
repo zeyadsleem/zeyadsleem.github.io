@@ -123,8 +123,8 @@
 						src={PORTRAIT}
 						alt={prefs.locale === 'ar' ? PROFILE.arabicName : PROFILE.name}
 						width="800"
-						height="1000"
-						class="h-80 w-full object-cover object-top sm:h-96"
+						height="1200"
+						class="aspect-[2/3] w-full object-cover object-top"
 						onerror={(e) => {
 							(e.currentTarget as HTMLImageElement).src = `${base}/avatar.jpg`;
 						}}
