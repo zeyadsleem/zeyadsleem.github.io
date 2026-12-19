@@ -33,7 +33,7 @@ h1.name{font-size:clamp(3.4rem,9vw,7.8rem);margin:0}h1.name .thin{display:block;
 .btn-ghost{color:var(--ink);background:transparent}.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
 .portrait-col{align-self:stretch;display:flex;align-items:flex-end;justify-content:center;position:relative}
 .portrait-col::before{content:'';position:absolute;inset:8% -12% 0;background:radial-gradient(ellipse 62% 58% at 50% 42%,var(--chip),transparent 72%);pointer-events:none}
-.portrait{position:relative;height:min(80svh,820px);width:auto;max-width:100%;object-fit:cover;object-position:top center;-webkit-mask-image:radial-gradient(ellipse 76% 70% at 50% 43%,#000 56%,transparent 81%),linear-gradient(to bottom,transparent,#000 10%,#000 84%,transparent 99%);-webkit-mask-composite:source-in;mask-image:radial-gradient(ellipse 76% 70% at 50% 43%,#000 56%,transparent 81%),linear-gradient(to bottom,transparent,#000 10%,#000 84%,transparent 99%);mask-composite:intersect}
+.portrait{position:relative;filter:drop-shadow(0 24px 32px rgba(4,10,22,.35));height:min(80svh,820px);width:auto;max-width:100%;object-fit:cover;object-position:top center}
 .portrait-tag{position:absolute;bottom:7.5rem;inset-inline-start:-.5rem;background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:.65rem .95rem;box-shadow:var(--shadow)}
 .portrait-tag b{display:block;font-family:'Archivo',sans-serif;font-size:.95rem}.portrait-tag span{color:var(--muted);font-size:.82rem}
 .metrics{position:relative;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(10px)}
@@ -116,7 +116,7 @@ details.arch ul{padding-inline-start:1.1rem;margin:.3rem 0 1.2rem}
 html[data-theme='light'] .about-bg{opacity:.26}
 .about-shade{position:absolute;inset:0;background:linear-gradient(90deg,var(--bg2) 22%,transparent 88%)}
 .about-grid{position:relative;display:grid;grid-template-columns:auto 1fr;gap:3.5rem;align-items:center}
-.about img.full{height:520px;width:auto;object-fit:cover;object-position:top;-webkit-mask-image:radial-gradient(ellipse 76% 70% at 50% 43%,#000 56%,transparent 81%),linear-gradient(to bottom,transparent,#000 10%,#000 84%,transparent 99%);-webkit-mask-composite:source-in;mask-image:radial-gradient(ellipse 76% 70% at 50% 43%,#000 56%,transparent 81%),linear-gradient(to bottom,transparent,#000 10%,#000 84%,transparent 99%);mask-composite:intersect}
+.about img.full{filter:drop-shadow(0 20px 28px rgba(4,10,22,.3));height:520px;width:auto;object-fit:cover;object-position:top}
 .about h2{font-size:clamp(2rem,4.6vw,3.6rem);margin:.5rem 0 1rem}
 .about p{color:var(--muted);max-width:36rem}
 .about-facts{display:flex;flex-wrap:wrap;gap:2rem;margin-top:1.8rem}
@@ -135,6 +135,3 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
 .monogram{display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#16263f,#0a1424);border:1px solid rgba(148,178,219,.35);border-radius:1.25rem;color:#dbe7f7;font-family:Archivo,sans-serif;font-weight:800;letter-spacing:.04em}
 .portrait.monogram{width:min(420px,88vw);font-size:clamp(4rem,14vw,7rem)}
 .full.monogram{min-height:420px;font-size:5rem}
-html[data-theme='light'] .portrait,html[data-theme='light'] .about img.full{-webkit-mask-image:radial-gradient(ellipse 68% 62% at 50% 43%,#000 48%,transparent 73%),linear-gradient(to bottom,transparent,#000 10%,#000 82%,transparent 98%);mask-image:radial-gradient(ellipse 68% 62% at 50% 43%,#000 48%,transparent 73%),linear-gradient(to bottom,transparent,#000 10%,#000 82%,transparent 98%)}
-@media(min-width:901px){.portrait{-webkit-mask-image:radial-gradient(ellipse 72% 62% at 50% 40%,#000 50%,transparent 76%),linear-gradient(to bottom,transparent,#000 10%,#000 82%,transparent 98%);mask-image:radial-gradient(ellipse 72% 62% at 50% 40%,#000 50%,transparent 76%),linear-gradient(to bottom,transparent,#000 10%,#000 82%,transparent 98%)}}
-html[data-theme='light'] .portrait,html[data-theme='light'] .about img.full{-webkit-mask-image:none;mask-image:none;border-radius:999px 999px 20px 20px;border:1px solid var(--line2);box-shadow:var(--shadow)}
