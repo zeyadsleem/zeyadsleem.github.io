@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { CONTENT, PROFILE } from '$lib/i18n/content';
-	import { PORTRAIT, FULLBODY, HERO_BG, STUDIO_BG, GRID_BG, MAWID_IMG, DELIVERY_IMG, NOOR_IMG, BEEKING_IMG } from '$lib/assets/images';
+	import { HERO_BG, STUDIO_BG, GRID_BG, MAWID_IMG, DELIVERY_IMG, NOOR_IMG, BEEKING_IMG } from '$lib/assets/images';
 
 	const en = CONTENT.en;
 	const cases = en.featured.cases.slice(0, 4);
@@ -58,7 +58,7 @@
 				</div>
 			</div>
 			<div class="portrait-col">
-				<img class="portrait" src={PORTRAIT} alt="Zeyad Sleem, systems and full-stack engineer, in a gray oversized hoodie" fetchpriority="high" />
+				<div class="portrait monogram" aria-hidden="true"><span>ZS</span></div>
 				<div class="portrait-tag"><b>@zeyadsleem</b><span>Go · TypeScript · SvelteKit</span></div>
 			</div>
 		</div>
@@ -181,7 +181,7 @@
 		<img class="about-bg" src={STUDIO_BG} alt="" aria-hidden="true" loading="lazy" />
 		<div class="about-shade"></div>
 		<div class="wrap about-grid">
-			<img class="full" src={FULLBODY} alt="Zeyad Sleem full-length studio portrait" loading="lazy" />
+			<div class="full monogram" aria-hidden="true"><span>ZS</span></div>
 			<div data-reveal>
 				<div class="mono eyebrow">04 — About</div>
 				<h2 class="display">Engineer first,<br />translator always</h2>

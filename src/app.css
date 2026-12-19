@@ -130,3 +130,7 @@ footer{border-top:1px solid var(--line);padding:2rem 0 2.6rem;color:var(--faint)
 .foot-in{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
 footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--accent)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important}[data-reveal]{opacity:1;transform:none}.marquee-track{animation:none}}
+
+.monogram{display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#16263f,#0a1424);border:1px solid rgba(148,178,219,.35);border-radius:1.25rem;color:#dbe7f7;font-family:Archivo,sans-serif;font-weight:800;letter-spacing:.04em}
+.portrait.monogram{width:min(420px,88vw);font-size:clamp(4rem,14vw,7rem)}
+.full.monogram{min-height:420px;font-size:5rem}
