@@ -2,6 +2,7 @@
 	import { base } from '$app/paths';
 	import { ArrowDownRight, ArrowUpRight, MapPin, Terminal } from '@lucide/svelte';
 	import { PROFILE } from '$lib/i18n/content';
+	import { PORTRAIT } from '$lib/assets/images';
 	import { prefs } from '$lib/state/preferences.svelte';
 
 	const hero = $derived(prefs.copy.hero);
@@ -119,7 +120,7 @@
 			<div class="lg:col-span-5">
 				<div class="portrait-ring animate-fade-up relative mb-5 overflow-hidden rounded-2xl">
 					<img
-						src={`${base}/portrait.webp`}
+						src={PORTRAIT}
 						alt={prefs.locale === 'ar' ? PROFILE.arabicName : PROFILE.name}
 						width="800"
 						height="1000"

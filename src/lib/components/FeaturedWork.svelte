@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { ArrowUpRight, Layers, Code2 } from '@lucide/svelte';
 	import { prefs } from '$lib/state/preferences.svelte';
+	import { MAWID_IMG, NOOR_IMG, DELIVERY_IMG, BEEKING_IMG } from '$lib/assets/images';
 
 	const section = $derived(prefs.copy.featured);
 
@@ -8,22 +9,22 @@
 		mawid: {
 			word: 'موعد',
 			gradient: 'linear-gradient(135deg,#064e3b,#0f766e 55%,#d4a94e)',
-			image: '/projects/mawid.webp'
+			image: MAWID_IMG
 		},
 		'delevery-platform': {
 			word: 'توصيل',
 			gradient: 'linear-gradient(135deg,#111827,#1e3a5f 55%,#f59e0b)',
-			image: '/projects/delivery.webp'
+			image: DELIVERY_IMG
 		},
 		'noor-quran': {
 			word: 'نور',
 			gradient: 'linear-gradient(135deg,#04150f,#0b3d2e 55%,#c9a227)',
-			image: '/projects/noor.webp'
+			image: NOOR_IMG
 		},
 		'beeking-etman-website': {
 			word: 'مملكة النحل',
 			gradient: 'linear-gradient(135deg,#1f170e,#7c4a12 55%,#b7791f)',
-			image: '/projects/beeking.webp'
+			image: BEEKING_IMG
 		},
 		'whatsapp-gateway': {
 			word: 'Gateway',
