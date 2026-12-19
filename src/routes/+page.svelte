@@ -58,7 +58,7 @@
 				</div>
 			</div>
 			<div class="portrait-col">
-				<img class="portrait" src={PORTRAIT} alt="Zeyad Sleem, systems and full-stack engineer, in a navy blazer" fetchpriority="high" />
+				<img class="portrait" src={PORTRAIT} alt="Zeyad Sleem, systems and full-stack engineer, in a gray oversized hoodie" fetchpriority="high" />
 				<div class="portrait-tag"><b>@zeyadsleem</b><span>Go · TypeScript · SvelteKit</span></div>
 			</div>
 		</div>
