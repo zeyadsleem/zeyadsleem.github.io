@@ -7,6 +7,21 @@
 
 	onMount(() => {
 		prefs.init();
+		const els = document.querySelectorAll('section > div, article');
+		els.forEach((el) => el.setAttribute('data-reveal', ''));
+		const io = new IntersectionObserver(
+			(entries) => {
+				for (const e of entries) {
+					if (e.isIntersecting) {
+						e.target.classList.add('revealed');
+						io.unobserve(e.target);
+					}
+				}
+			},
+			{ threshold: 0.08 }
+		);
+		els.forEach((el) => io.observe(el));
+		return () => io.disconnect();
 	});
 </script>
 

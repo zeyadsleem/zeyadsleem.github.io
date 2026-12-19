@@ -3,6 +3,37 @@
 	import { prefs } from '$lib/state/preferences.svelte';
 
 	const section = $derived(prefs.copy.featured);
+
+	const visuals: Record<string, { word: string; gradient: string; image?: string }> = {
+		mawid: {
+			word: 'موعد',
+			gradient: 'linear-gradient(135deg,#064e3b,#0f766e 55%,#d4a94e)',
+			image: '/projects/mawid.webp'
+		},
+		'delevery-platform': {
+			word: 'توصيل',
+			gradient: 'linear-gradient(135deg,#111827,#1e3a5f 55%,#f59e0b)',
+			image: '/projects/delivery.webp'
+		},
+		'noor-quran': {
+			word: 'نور',
+			gradient: 'linear-gradient(135deg,#04150f,#0b3d2e 55%,#c9a227)',
+			image: '/projects/noor.webp'
+		},
+		'beeking-etman-website': {
+			word: 'مملكة النحل',
+			gradient: 'linear-gradient(135deg,#1f170e,#7c4a12 55%,#b7791f)',
+			image: '/projects/beeking.webp'
+		},
+		'whatsapp-gateway': {
+			word: 'Gateway',
+			gradient: 'linear-gradient(135deg,#052e22,#128c7e 60%,#25d366)'
+		},
+		'arabic-cs-library': {
+			word: 'المكتبة العربية',
+			gradient: 'linear-gradient(135deg,#1e1b4b,#4338ca 55%,#38bdf8)'
+		}
+	};
 </script>
 
 <section id="work" class="border-b border-[var(--border)] py-20 sm:py-24">
@@ -22,9 +53,37 @@
 		<div class="mt-12 grid gap-6 lg:grid-cols-2">
 			{#each section.cases as study (study.id)}
 				<article
-					class="surface-card-interactive flex flex-col justify-between rounded-2xl p-6 sm:p-7"
+					class="surface-card-interactive flex flex-col justify-between overflow-hidden rounded-2xl"
 				>
-					<div>
+					<div
+						class="project-visual relative flex h-36 items-end overflow-hidden p-5 sm:h-44"
+						style="background:{visuals[study.id]?.gradient ?? 'var(--accent)'}"
+						aria-hidden="true"
+					>
+						{#if visuals[study.id]?.image}
+							<img
+								src={visuals[study.id].image}
+								alt=""
+								loading="lazy"
+								class="absolute inset-0 h-full w-full object-cover object-top"
+								onerror={(e) => ((e.currentTarget as HTMLImageElement).style.display = 'none')}
+							/>
+							<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"></div>
+						{/if}
+						<div
+							class="absolute inset-0 opacity-20"
+							style="background-image:radial-gradient(circle at 20% 20%,white 1px,transparent 1px);background-size:22px 22px"
+						></div>
+						<span class="relative text-4xl font-black text-white/95 drop-shadow sm:text-5xl">
+							{visuals[study.id]?.word ?? study.title}
+						</span>
+						<span
+							class="font-mono-tech absolute top-4 end-4 rounded-md bg-black/30 px-2 py-0.5 text-[11px] text-white"
+							dir="ltr">/{study.number}</span
+						>
+					</div>
+					<div class="flex flex-1 flex-col justify-between p-6 sm:p-7">
+						<div>
 						<!-- Top Row -->
 						<div class="flex flex-wrap items-center justify-between gap-2">
 							<span class="font-mono-tech text-xs font-semibold text-[var(--accent)]">
@@ -107,6 +166,7 @@
 								<span>{section.sourceCode}</span>
 							</a>
 						{/if}
+					</div>
 					</div>
 				</article>
 			{/each}

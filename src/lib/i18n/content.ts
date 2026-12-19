@@ -246,8 +246,161 @@ export const CONTENT: Record<Locale, SiteCopy> = {
 			closeModal: 'Close architecture view',
 			cases: [
 				{
-					id: 'whatsapp-gateway',
+					id: 'mawid',
 					number: '01',
+					title: 'Mawid | موعد',
+					subtitle: 'Arabic-First AI Booking + Client CRM SaaS',
+					role: 'Product Engineer (end-to-end)',
+					period: '2026',
+					category: 'fullstack',
+					summary:
+						'Arabic-first booking and CRM SaaS for clinics, salons, and consultants: public booking with real availability and double-booking prevention, an AI receptionist grounded in business data, client CRM, reminders outbox, and analytics. Demo login: demo@mawid.app / demo1234.',
+					metrics: [
+						{ label: 'Double-booking', value: '409 guarded' },
+						{ label: 'AI receptionist', value: 'Grounded chat' },
+						{ label: 'Locales', value: 'AR RTL + EN' }
+					],
+					stack: ['SvelteKit 3', 'Svelte 5', 'Hono', 'Better Auth', 'Drizzle + D1', 'TanStack', 'Alchemy', 'Cloudflare Workers'],
+					repoUrl: 'https://github.com/zeyadsleem/mawid-ai',
+					liveUrl: 'https://mawid-site-prod-skiiizxy5wsdjfxi.zeyadsleem1.workers.dev',
+					architecture: {
+						problem:
+							'Service businesses in MENA lose bookings to phone tag and no-shows, while generic booking tools are English-first and weak on Arabic RTL.',
+						solution:
+							'A typed Hono API on Cloudflare D1 with slot generation from working hours, conflict-safe booking writes, and a deterministic AI receptionist that answers from live business data and creates pending bookings.',
+						pipeline: [
+							'Public booking page → availability engine → conflict-checked insert (201 / 409 slot_taken)',
+							'AI chat → grounded answers + slot proposals → pending booking for human confirmation',
+							'Dashboard → appointments, CRM, services, staff, analytics, audit log',
+							'Alchemy → Cloudflare Workers + D1, bootstrap migrates and seeds on first request'
+						],
+						decisions: [
+							'Booking conflicts are prevented in the write itself, not by a racy read-then-write check.',
+							'AI answers are grounded in the business database with human escalation, never free-form invention.',
+							'Full AR RTL + EN LTR with Cairo/Tajawal typography and mobile bottom-nav dashboard.'
+						]
+					}
+				},
+				{
+					id: 'delevery-platform',
+					number: '02',
+					title: 'Delivery Platform | منصة التوصيل',
+					subtitle: 'Logistics, Ledger & Courier System with Guarded Money Posts',
+					role: 'Systems & Full-Stack Engineer',
+					period: '2026',
+					category: 'systems',
+					summary:
+						'Arabic RTL delivery operations platform: shipments, dispatch, merchant settlements, a double-entry style ledger corrected only by reversals, audit-in-batch money movements, and an offline-capable courier PWA. Verified by 75 unit and 59 Playwright tests.',
+					metrics: [
+						{ label: 'Unit tests', value: '75 / 75' },
+						{ label: 'E2E tests', value: '59 / 59' },
+						{ label: 'Responsive audit', value: '145 / 145' }
+					],
+					stack: ['SvelteKit 3', 'TypeScript', 'Drizzle + D1', 'Cloudflare Workers', 'Alchemy', 'Vitest', 'Playwright', 'PWA'],
+					repoUrl: 'https://github.com/zeyadsleem/delevery-platform',
+					liveUrl: 'https://deleveryplatform-site-prod-admdupw26y2cf2au.zeyadsleem1.workers.dev',
+					architecture: {
+						problem:
+							'Money movements in logistics are race-prone: D1 has no interactive transactions, so read-balance-then-write lets two requests both post against the same custody.',
+						solution:
+							'Every money guard lives inside the SQL statement itself (INSERT ... SELECT ... WHERE), the audit row lands in the same batch as the movement, and wrong entries are corrected by offsetting reversals, never edited.',
+						pipeline: [
+							'Shipment lifecycle → dispatch → courier PWA delivery + COD collection (offline queue)',
+							'Settlement generation → guarded batch posts, loser gets a clean 409',
+							'Ledger → reversal-only corrections, audit row atomic with every money batch',
+							'Webhook outbox → HMAC-signed dispatch with retries, written in the same batch'
+						],
+						decisions: [
+							'Guards inside the statement: the losing concurrent request writes nothing at all.',
+							'Audit failure rolls back the movement — a posted movement without a record is worse than a retryable failure.',
+							'Variable-row writes are chunked under the D1 100-bound-parameter limit, derived inside the statement at any scale.'
+						]
+					}
+				},
+				{
+					id: 'noor-quran',
+					number: '03',
+					title: 'Noor | نور',
+					subtitle: 'Quran Teaching Platform — Packages, Live Lessons & Calendly-Style Booking',
+					role: 'Product Engineer (end-to-end)',
+					period: '2026',
+					category: 'fullstack',
+					summary:
+						'Arabic-first Quran teaching platform for Sheikh Mohamed El Komy: memorization plan with daily wird, priced individual/group packages in Egyptian pounds, live halaqat, a library of tracks, and timezone-aware self-booking with a progress board.',
+					metrics: [
+						{ label: 'Packages', value: 'EGP priced' },
+						{ label: 'Booking', value: 'Timezone-aware' },
+						{ label: 'Progress', value: '30-juz map' }
+					],
+					stack: ['SvelteKit 3', 'Hono', 'Better Auth', 'Drizzle + D1', 'TanStack', 'Alchemy', 'Cloudflare Workers'],
+					repoUrl: 'https://github.com/zeyadsleem/noor-quran',
+					liveUrl: 'https://noor-site-prod-opughpuwy6b5lt74.zeyadsleem1.workers.dev',
+					architecture: {
+						problem:
+							'Quran academies sell over WhatsApp with opaque pricing and manual scheduling; students cannot see a plan, a price, or book a slot themselves.',
+						solution:
+							'A managed curriculum product: daily-wird memorization plan, transparent EGP packages, Calendly-style booking in the student timezone, and a progress board with streaks and a 30-juz map.',
+						pipeline: [
+							'Landing → tracks & plan → free trial or package booking in student timezone',
+							'Booking → seat-aware group capacity, double-booking returns 409',
+							'Student dashboard → lessons, package balance, wird tasks, streak, juz map',
+							'Teacher dashboard → schedule, students, availability, meeting links, reminders outbox'
+						],
+						decisions: [
+							'Single-teacher product: every lesson is with Sheikh Mohamed El Komy personally, reflected in data and copy.',
+							'Prices in Egyptian pounds only, with package balance reserved on booking and refunded on cancel.',
+							'Distinct deep-green/gold identity with fully customized light and dark themes, verified 320–414px.'
+						]
+					}
+				},
+				{
+					id: 'beeking-etman-website',
+					number: '04',
+					title: 'Kingdom of Honey (Beeking)',
+					subtitle: 'Production Arabic-First Edge E-Commerce Platform',
+					role: 'Lead Full-Stack Engineer',
+					period: '2026',
+					category: 'fullstack',
+					summary:
+						'A full-featured, bilingual Arabic-first e-commerce storefront for Etman natural honey built on SvelteKit 2 (Svelte 5 runes) and Cloudflare Pages + D1 — complete with product variants, signed-cookie cart, Better Auth, oRPC contracts, and full Vitest + Playwright coverage.',
+					metrics: [
+						{ label: 'Catalog', value: '192 products' },
+						{ label: 'Testing', value: '602 + 68 E2E' },
+						{ label: 'i18n / Dir', value: 'Full AR/EN RTL' }
+					],
+					stack: [
+						'SvelteKit 2 / Svelte 5',
+						'TypeScript Strict',
+						'Tailwind CSS v4',
+						'Drizzle ORM',
+						'Cloudflare D1 / libsql',
+						'Better Auth',
+						'oRPC + Zod',
+						'GitHub Actions CI/CD'
+					],
+					repoUrl: 'https://github.com/zeyadsleem/beeking-etman-website',
+					liveUrl: 'https://beeking-etman-website.pages.dev/',
+					architecture: {
+						problem:
+							'Deliver an elevated, responsive Arabic-first shopping experience at the edge with zero cold-start database pain, seamless guest-to-user checkout, and rock-solid type safety.',
+						solution:
+							'Designed a lazy Drizzle ORM driver that switches transparently between local libsql for fast Vitest/dev loops and Cloudflare D1 in production, backed by oRPC contracts and Better Auth.',
+						pipeline: [
+							'Svelte 5 Runes UI + bits-ui v2 → Accessible RTL components & GSAP/Three.js polish',
+							'oRPC + Zod Validation → Type-safe server procedures & signed-cookie cart state',
+							'Lazy Drizzle Driver → libsql (local tests) / Cloudflare D1 (production edge)',
+							'Quality Gate → svelte-check + Vitest coverage + Playwright Chromium E2E'
+						],
+						decisions: [
+							'Signed-cookie guest cart removes database friction before checkout while keeping cart integrity tamper-proof.',
+							'Dual-target Drizzle setup lets unit and E2E suites run deterministically against local SQLite without mocking SQL behavior.',
+							'Native Cairo variable font & Tailwind v4 logical utilities keep AR and EN layouts symmetrically balanced.'
+						]
+					}
+				},
+				{
+					id: 'whatsapp-gateway',
+					number: '05',
 					title: 'Multi-Tenant WhatsApp Gateway',
 					subtitle: 'Privacy-First Messaging Infrastructure in Go',
 					role: 'Systems & Backend Architect',
@@ -293,7 +446,7 @@ export const CONTENT: Record<Locale, SiteCopy> = {
 				},
 				{
 					id: 'arabic-cs-library',
-					number: '02',
+					number: '06',
 					title: 'Arabic CS Library',
 					subtitle: 'Open Computer Science Infrastructure for Arabic Readers',
 					role: 'Creator, Systems Translator & Platform Engineer',
@@ -334,94 +487,6 @@ export const CONTENT: Record<Locale, SiteCopy> = {
 						]
 					}
 				},
-				{
-					id: 'beeking-etman-website',
-					number: '03',
-					title: 'Kingdom of Honey (Beeking)',
-					subtitle: 'Production Arabic-First Edge E-Commerce Platform',
-					role: 'Lead Full-Stack Engineer',
-					period: '2026',
-					category: 'fullstack',
-					summary:
-						'A full-featured, bilingual Arabic-first e-commerce storefront for Etman natural honey built on SvelteKit 2 (Svelte 5 runes) and Cloudflare Pages + D1 — complete with product variants, signed-cookie cart, Better Auth, oRPC contracts, and full Vitest + Playwright coverage.',
-					metrics: [
-						{ label: 'Edge Runtime', value: 'Cloudflare D1' },
-						{ label: 'Testing', value: 'Vitest + Playwright' },
-						{ label: 'i18n / Dir', value: 'Full AR/EN RTL' }
-					],
-					stack: [
-						'SvelteKit 2 / Svelte 5',
-						'TypeScript Strict',
-						'Tailwind CSS v4',
-						'Drizzle ORM',
-						'Cloudflare D1 / libsql',
-						'Better Auth',
-						'oRPC + Zod',
-						'GSAP + Three.js'
-					],
-					repoUrl: 'https://github.com/zeyadsleem/beeking-etman-website',
-					liveUrl: 'https://beeking-etman-website.pages.dev/',
-					architecture: {
-						problem:
-							'Deliver an elevated, responsive Arabic-first shopping experience at the edge with zero cold-start database pain, seamless guest-to-user checkout, and rock-solid type safety.',
-						solution:
-							'Designed a lazy Drizzle ORM driver that switches transparently between local libsql for fast Vitest/dev loops and Cloudflare D1 in production, backed by oRPC contracts and Better Auth.',
-						pipeline: [
-							'Svelte 5 Runes UI + bits-ui v2 → Accessible RTL components & GSAP/Three.js polish',
-							'oRPC + Zod Validation → Type-safe server procedures & signed-cookie cart state',
-							'Lazy Drizzle Driver → libsql (local tests) / Cloudflare D1 (production edge)',
-							'Quality Gate → svelte-check + Vitest coverage + Playwright Chromium E2E'
-						],
-						decisions: [
-							'Signed-cookie guest cart removes database friction before checkout while keeping cart integrity tamper-proof.',
-							'Dual-target Drizzle setup lets unit and E2E suites run deterministically against local SQLite without mocking SQL behavior.',
-							'Native Cairo variable font & Tailwind v4 logical utilities keep AR and EN layouts symmetrically balanced.'
-						]
-					}
-				},
-				{
-					id: 'nahlah',
-					number: '04',
-					title: 'Nahlah Platform',
-					subtitle: 'Type-Safe Edge Monorepo with Next.js, Hono & WebMCP',
-					role: 'Full-Stack Architect',
-					period: '2026',
-					category: 'fullstack',
-					summary:
-						'A modern TypeScript monorepo unifying Next.js, a Hono API server, oRPC with OpenAPI generation, Drizzle ORM on Cloudflare Workers & D1, Better-Auth, PWA support, and WebMCP agent-operable interfaces.',
-					metrics: [
-						{ label: 'API Layer', value: 'Hono + oRPC' },
-						{ label: 'Deployment', value: 'CF Workers + D1' },
-						{ label: 'Agent Surface', value: 'WebMCP Native' }
-					],
-					stack: [
-						'TypeScript',
-						'Next.js',
-						'Hono',
-						'oRPC / OpenAPI',
-						'Drizzle ORM',
-						'Cloudflare Workers & D1',
-						'Better-Auth',
-						'WebMCP / PWA'
-					],
-					architecture: {
-						problem:
-							'Multi-package TypeScript apps often drift between frontend types, backend handlers, database schemas, and modern AI-agent tool interfaces.',
-						solution:
-							'Architected a Vite+ monorepo where Drizzle schemas, oRPC contracts, Hono routes, shared shadcn/ui primitives, and WebMCP UI bridges share a single source of truth.',
-						pipeline: [
-							'Shared UI Package (packages/ui) → Accessible shadcn/ui primitives + Tailwind CSS',
-							'oRPC Contracts → End-to-end typed Next.js client + OpenAPI schema generation',
-							'Hono on Cloudflare Workers → Lightweight edge request routing + Better-Auth',
-							'WebMCP Bridge → Exposes structured UI capabilities for agentic workflows'
-						],
-						decisions: [
-							'Hono + oRPC delivers sub-millisecond edge routing overhead without giving up OpenAPI documentation.',
-							'Separating UI primitives into a shared workspace package enforces consistent design tokens across surfaces.',
-							'Adding WebMCP early prepares the application for both human PWA users and autonomous browser agents.'
-						]
-					}
-				}
 			]
 		},
 		directory: {
@@ -764,8 +829,161 @@ export const CONTENT: Record<Locale, SiteCopy> = {
 			closeModal: 'إغلاق نافذة المعمارية',
 			cases: [
 				{
-					id: 'whatsapp-gateway',
+					id: 'mawid',
 					number: '01',
+					title: 'موعد | Mawid',
+					subtitle: 'منصة حجز وCRM بالذكاء الاصطناعي، عربي أولاً',
+					role: 'مهندس منتج من البداية للنهاية',
+					period: '2026',
+					category: 'fullstack',
+					summary:
+						'منصة حجز وإدارة عملاء للعيادات والصالونات والاستشاريين: حجز عام بتوفر حقيقي ومنع الحجز المزدوج، موظف استقبال ذكاء اصطناعي مجاب من بيانات النشاط، CRM، تذكيرات، وتحليلات. دخول تجريبي: demo@mawid.app / demo1234.',
+					metrics: [
+						{ label: 'الحجز المزدوج', value: 'محمي 409' },
+						{ label: 'موظف الاستقبال', value: 'محادثة موثقة' },
+						{ label: 'اللغات', value: 'عربي RTL + EN' }
+					],
+					stack: ['SvelteKit 3', 'Svelte 5', 'Hono', 'Better Auth', 'Drizzle + D1', 'TanStack', 'Alchemy', 'Cloudflare Workers'],
+					repoUrl: 'https://github.com/zeyadsleem/mawid-ai',
+					liveUrl: 'https://mawid-site-prod-skiiizxy5wsdjfxi.zeyadsleem1.workers.dev',
+					architecture: {
+						problem:
+							'الأنشطة الخدمية في المنطقة تخسر حجوزات بسبب المكالمات وعدم الحضور، وأدوات الحجز العامة إنجليزية أولاً وضعيفة في دعم العربية.',
+						solution:
+							'API مكتوب الأنواع بـ Hono على Cloudflare D1 مع توليد مواعيد من ساعات العمل وكتابة حجز آمنة من التعارض وموظف استقبال يجيب من بيانات النشاط الحية وينشئ حجوزات معلقة.',
+						pipeline: [
+							'صفحة الحجز العامة → محرك التوفر → إدراج محمي من التعارض (201 / 409)',
+							'محادثة الذكاء الاصطناعي → إجابات موثقة واقتراح مواعيد → حجز معلق للتأكيد',
+							'لوحة التحكم → المواعيد والعملاء والخدمات والفريق والتحليلات وسجل التدقيق',
+							'Alchemy → Cloudflare Workers + D1 مع ترحيل وبذر عند أول طلب'
+						],
+						decisions: [
+							'منع التعارض داخل الكتابة نفسها لا بفحص قراءة ثم كتابة معرض للسباق.',
+							'إجابات الذكاء الاصطناعي موثقة من قاعدة بيانات النشاط مع تصعيد بشري.',
+							'عربي RTL وإنجليزي كاملان بخطي Cairo وTajawal ولوحة موبايل بتنقل سفلي.'
+						]
+					}
+				},
+				{
+					id: 'delevery-platform',
+					number: '02',
+					title: 'منصة التوصيل | Delivery Platform',
+					subtitle: 'نظام لوجستيات وقيود ومندوبين بحراس مال داخل البيان',
+					role: 'مهندس نُظم وFull-Stack',
+					period: '2026',
+					category: 'systems',
+					summary:
+						'منصة عمليات توصيل عربية RTL: شحنات وتوزيع وتسويات تجار وقيود تُصحح بالعكس فقط وصف تدقيق داخل دفعة المال وتطبيق مندوب PWA يعمل دون اتصال. موثقة بـ 75 اختبار وحدة و59 اختبار متصفح.',
+					metrics: [
+						{ label: 'اختبارات الوحدة', value: '75 / 75' },
+						{ label: 'اختبارات المتصفح', value: '59 / 59' },
+						{ label: 'تدقيق الريسبونسيف', value: '145 / 145' }
+					],
+					stack: ['SvelteKit 3', 'TypeScript', 'Drizzle + D1', 'Cloudflare Workers', 'Alchemy', 'Vitest', 'Playwright', 'PWA'],
+					repoUrl: 'https://github.com/zeyadsleem/delevery-platform',
+					liveUrl: 'https://deleveryplatform-site-prod-admdupw26y2cf2au.zeyadsleem1.workers.dev',
+					architecture: {
+						problem:
+							'حركات المال في اللوجستيات معرضة للسباق: D1 بلا معاملات تفاعلية، فقراءة الرصيد ثم كتابته تسمح لطلبين بالترحيل على نفس العهدة.',
+						solution:
+							'كل حارس مال داخل بيان SQL نفسه، وصف التدقيق يهبط في نفس دفعة الحركة، والقيود الخاطئة تُصحح بقيود عكسية لا بالتعديل.',
+						pipeline: [
+							'دورة الشحنة → التوزيع → تسليم المندوب وتحصيل COD بقائمة أوفلاين',
+							'توليد التسويات → دفعات محمية والخاسر يحصل على 409 نظيف',
+							'القيود → تصحيح بالعكس فقط وتدقيق ذري مع كل دفعة مال',
+							'صادر الويبهوك → إرسال موقّع HMAC مع إعادة محاولة، مكتوب في نفس الدفعة'
+						],
+						decisions: [
+							'الحراس داخل البيان: الطلب الخاسر في التزامن لا يكتب شيئاً إطلاقاً.',
+							'فشل التدقيق يُسقط الحركة، فحركة بلا سجل أخطر من فشل قابل للإعادة.',
+							'الكتابات متغيرة الصفوف مقسمة تحت حد 100 معامل في D1 عند أي حجم.'
+						]
+					}
+				},
+				{
+					id: 'noor-quran',
+					number: '03',
+					title: 'نور | Noor',
+					subtitle: 'منصة تعليم قرآن: باقات وحصص مباشرة وحجز ذاتي',
+					role: 'مهندس منتج من البداية للنهاية',
+					period: '2026',
+					category: 'fullstack',
+					summary:
+						'منصة تعليم قرآن عربية أولاً للشيخ محمد الكومي: خطة حفظ بورد يومي وباقات فردية وجماعية مسعرة بالجنيه المصري وحلقات مباشرة ومكتبة مسارات وحجز ذاتي بمنطقة الطالب الزمنية ولوحة تقدم.',
+					metrics: [
+						{ label: 'الباقات', value: 'بالجنيه المصري' },
+						{ label: 'الحجز', value: 'بمنطقة الطالب' },
+						{ label: 'التقدم', value: 'خريطة 30 جزءاً' }
+					],
+					stack: ['SvelteKit 3', 'Hono', 'Better Auth', 'Drizzle + D1', 'TanStack', 'Alchemy', 'Cloudflare Workers'],
+					repoUrl: 'https://github.com/zeyadsleem/noor-quran',
+					liveUrl: 'https://noor-site-prod-opughpuwy6b5lt74.zeyadsleem1.workers.dev',
+					architecture: {
+						problem:
+							'أكاديميات القرآن تبيع عبر واتساب بأسعار غامضة وجدولة يدوية، فلا يرى الطالب خطة ولا سعراً ولا يستطيع الحجز بنفسه.',
+						solution:
+							'منتج منهج مدار: خطة حفظ بالورد اليومي وأسعار جنيه شفافة وحجز ذاتي بمنطقة الطالب الزمنية ولوحة تقدم بسلسلة أيام وخريطة 30 جزءاً.',
+						pipeline: [
+							'الصفحة الرئيسية → المسارات والخطة → حصة تجريبية أو باقة بمنطقة الطالب',
+							'الحجز → سعة جماعية بالمقاعد والحجز المزدوج يرجع 409',
+							'لوحة الطالب → الحصص ورصيد الباقة ومهام الورد والسلسلة وخريطة الأجزاء',
+							'لوحة المعلم → الجدول والطلاب والتوفر وروابط الاجتماعات وصادر التذكيرات'
+						],
+						decisions: [
+							'منتج بمعلم واحد: كل حصة مع الشيخ محمد الكومي بنفسه في البيانات والنصوص.',
+							'الأسعار بالجنيه المصري فقط، ورصيد الباقة يُحجز عند الحجز ويُسترد عند الإلغاء.',
+							'هوية أخضر عميق وذهبي مميزة بثيمين مخصصين بالكامل وموثقة 320–414px.'
+						]
+					}
+				},
+				{
+					id: 'beeking-etman-website',
+					number: '04',
+					title: 'مملكة النحل — متجر عتمان (Beeking)',
+					subtitle: 'منصة تجارة إلكترونية عربية أولاً على الحافة',
+					role: 'المهندس الرئيسي للواجهة والخلفية',
+					period: '2026',
+					category: 'fullstack',
+					summary:
+						'متجر إلكتروني متكامل ثنائي اللغة (عربي أولاً RTL) لعسل عتمان الطبيعي، مبني بـ SvelteKit 2 (Svelte 5 Runes) وCloudflare Pages + D1 — يشمل تنوعات المنتجات، سلة مشتريات موقّعة، مصادقة Better Auth، واختبارات Vitest + Playwright.',
+					metrics: [
+						{ label: 'الكتالوج', value: '192 منتجاً' },
+						{ label: 'الاختبارات', value: '602 + 68 E2E' },
+						{ label: 'التدويل', value: 'AR / EN RTL كامل' }
+					],
+					stack: [
+						'SvelteKit 2 / Svelte 5',
+						'TypeScript Strict',
+						'Tailwind CSS v4',
+						'Drizzle ORM',
+						'Cloudflare D1 / libsql',
+						'Better Auth',
+						'oRPC + Zod',
+						'GitHub Actions CI/CD'
+					],
+					repoUrl: 'https://github.com/zeyadsleem/beeking-etman-website',
+					liveUrl: 'https://beeking-etman-website.pages.dev/',
+					architecture: {
+						problem:
+							'تقديم تجربة تسوق عربية راقية وسريعة على الحافة دون تعقيدات قواعد البيانات التقليدية، مع دعم الشراء للضيوف وتغطية اختبارية شاملة.',
+						solution:
+							'بناء موصّل Drizzle كسول (Lazy Driver) يعمل محلياً عبر libsql للتطوير والاختبارات، ويتحول تلقائياً إلى Cloudflare D1 في الإنتاج، مع عقود oRPC ومصادقة Better Auth.',
+						pipeline: [
+							'واجهات Svelte 5 + bits-ui v2 → مكونات RTL متاحة مع حركات GSAP و Three.js',
+							'oRPC + Zod → إجراءات خادم بأمان أنواع كامل وسلة مشتريات في كوكيز موقّعة',
+							'Drizzle Lazy Driver → libsql محلي للاختبارات / Cloudflare D1 للإنتاج',
+							'بوابة الجودة → svelte-check + تغطية Vitest + اختبارات Playwright Chromium'
+						],
+						decisions: [
+							'حفظ سلة الضيف في كوكيز موقّعة يقلل الضغط على قاعدة البيانات ويمنع التلاعب بالأسعار.',
+							'تشغيل الاختبارات على libsql فعلي يضمن مطابقة سلوك SQL للإنتاج دون محاكاة وهمية.',
+							'استخدام خط Cairo المتغير وخصائص Tailwind v4 المنطقية يحافظ على تناسق النسختين العربية والإنجليزية.'
+						]
+					}
+				},
+				{
+					id: 'whatsapp-gateway',
+					number: '05',
 					title: 'بوابة واتساب متعددة المتاجر (WhatsApp Gateway)',
 					subtitle: 'بنية مراسلة تراعي الخصوصية بلغة Go',
 					role: 'مهندس النُظم والواجهة الخلفية',
@@ -811,7 +1029,7 @@ export const CONTENT: Record<Locale, SiteCopy> = {
 				},
 				{
 					id: 'arabic-cs-library',
-					number: '02',
+					number: '06',
 					title: 'المكتبة العربية لعلوم الحاسوب',
 					subtitle: 'بنية معرفية مفتوحة المصدر لعلوم الحاسوب بالعربية',
 					role: 'المؤسس ومهندس المنصة والترجمة التقنية',
@@ -852,94 +1070,6 @@ export const CONTENT: Record<Locale, SiteCopy> = {
 						]
 					}
 				},
-				{
-					id: 'beeking-etman-website',
-					number: '03',
-					title: 'مملكة النحل — متجر عتمان (Beeking)',
-					subtitle: 'منصة تجارة إلكترونية عربية أولاً على الحافة',
-					role: 'المهندس الرئيسي للواجهة والخلفية',
-					period: '2026',
-					category: 'fullstack',
-					summary:
-						'متجر إلكتروني متكامل ثنائي اللغة (عربي أولاً RTL) لعسل عتمان الطبيعي، مبني بـ SvelteKit 2 (Svelte 5 Runes) وCloudflare Pages + D1 — يشمل تنوعات المنتجات، سلة مشتريات موقّعة، مصادقة Better Auth، واختبارات Vitest + Playwright.',
-					metrics: [
-						{ label: 'قاعدة البيانات', value: 'Cloudflare D1' },
-						{ label: 'الاختبارات', value: 'Vitest + Playwright' },
-						{ label: 'التدويل', value: 'AR / EN RTL كامل' }
-					],
-					stack: [
-						'SvelteKit 2 / Svelte 5',
-						'TypeScript Strict',
-						'Tailwind CSS v4',
-						'Drizzle ORM',
-						'Cloudflare D1 / libsql',
-						'Better Auth',
-						'oRPC + Zod',
-						'GSAP + Three.js'
-					],
-					repoUrl: 'https://github.com/zeyadsleem/beeking-etman-website',
-					liveUrl: 'https://beeking-etman-website.pages.dev/',
-					architecture: {
-						problem:
-							'تقديم تجربة تسوق عربية راقية وسريعة على الحافة دون تعقيدات قواعد البيانات التقليدية، مع دعم الشراء للضيوف وتغطية اختبارية شاملة.',
-						solution:
-							'بناء موصّل Drizzle كسول (Lazy Driver) يعمل محلياً عبر libsql للتطوير والاختبارات، ويتحول تلقائياً إلى Cloudflare D1 في الإنتاج، مع عقود oRPC ومصادقة Better Auth.',
-						pipeline: [
-							'واجهات Svelte 5 + bits-ui v2 → مكونات RTL متاحة مع حركات GSAP و Three.js',
-							'oRPC + Zod → إجراءات خادم بأمان أنواع كامل وسلة مشتريات في كوكيز موقّعة',
-							'Drizzle Lazy Driver → libsql محلي للاختبارات / Cloudflare D1 للإنتاج',
-							'بوابة الجودة → svelte-check + تغطية Vitest + اختبارات Playwright Chromium'
-						],
-						decisions: [
-							'حفظ سلة الضيف في كوكيز موقّعة يقلل الضغط على قاعدة البيانات ويمنع التلاعب بالأسعار.',
-							'تشغيل الاختبارات على libsql فعلي يضمن مطابقة سلوك SQL للإنتاج دون محاكاة وهمية.',
-							'استخدام خط Cairo المتغير وخصائص Tailwind v4 المنطقية يحافظ على تناسق النسختين العربية والإنجليزية.'
-						]
-					}
-				},
-				{
-					id: 'nahlah',
-					number: '04',
-					title: 'منصة نحلة (Nahlah)',
-					subtitle: 'Monorepo حديث بأمان أنواع شامل و WebMCP',
-					role: 'معماري Full-Stack',
-					period: '2026',
-					category: 'fullstack',
-					summary:
-						'مشروع Monorepo حديث بـ TypeScript يجمع بين Next.js وخادم Hono و oRPC مع توثيق OpenAPI، و Drizzle ORM على Cloudflare Workers و D1، ومصادقة Better-Auth، ودعم PWA وواجهات WebMCP القابلة للتشغيل بواسطة الوكلاء الذكيين.',
-					metrics: [
-						{ label: 'طبقة الـ API', value: 'Hono + oRPC' },
-						{ label: 'الاستضافة', value: 'CF Workers + D1' },
-						{ label: 'دعم الوكلاء', value: 'WebMCP أصيل' }
-					],
-					stack: [
-						'TypeScript',
-						'Next.js',
-						'Hono',
-						'oRPC / OpenAPI',
-						'Drizzle ORM',
-						'Cloudflare Workers & D1',
-						'Better-Auth',
-						'WebMCP / PWA'
-					],
-					architecture: {
-						problem:
-							'تتعرض مشاريع Monorepo غالباً لانفصال الأنواع بين الواجهة والخادم وقواعد البيانات، فضلاً عن افتقارها لواجهات منظمة للوكلاء الذكيين.',
-						solution:
-							'توحيد العقود في حزمة واحدة عبر Drizzle و oRPC و Hono مع حزمة واجهات مشتركة (packages/ui) وجسر WebMCP.',
-						pipeline: [
-							'حزمة واجهات مشتركة (packages/ui) → مكونات shadcn/ui متاحة وقابلة لإعادة الاستخدام',
-							'عقود oRPC → عميل Next.js موثوق الأنواع + توليد مواصفات OpenAPI تلقائياً',
-							'خادم Hono على Cloudflare Workers → توجيه فائق السرعة مع Better-Auth',
-							'جسر WebMCP → إتاحة إجراءات الواجهة بشكل منظم لوكلاء المتصفح'
-						],
-						decisions: [
-							'الجمع بين Hono و oRPC يعطي سرعة استجابة فائقة على الحافة مع توثيق OpenAPI مجاني.',
-							'عزل مكونات الواجهة في حزمة مستقلة يضمن اتساق التصميم عبر جميع التطبيقات.',
-							'دعم WebMCP المبكر يجهز المنصة للمستخدمين البشريين ووكلاء الذكاء الاصطناعي معاً.'
-						]
-					}
-				}
 			]
 		},
 		directory: {

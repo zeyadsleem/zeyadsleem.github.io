@@ -75,13 +75,9 @@
 					class="text-4xl leading-[1.12] font-bold tracking-tight text-[var(--text)] sm:text-5xl lg:text-[3.5rem]"
 				>
 					{hero.headlineStart}
-					{#if prefs.locale === 'en'}
-						<span class="font-serif-display font-normal italic text-[var(--accent)]">
-							{hero.headlineAccent}
-						</span>
-					{:else}
-						<span class="text-[var(--accent)]">{hero.headlineAccent}</span>
-					{/if}
+					<span class="font-serif-display text-gradient font-normal italic">
+						{hero.headlineAccent}
+					</span>
 					{hero.headlineEnd}
 				</h1>
 
@@ -119,8 +115,34 @@
 				</div>
 			</div>
 
-			<!-- Right Column: Identity + Interactive System Spec Card -->
+			<!-- Right Column: Portrait + Interactive System Spec Card -->
 			<div class="lg:col-span-5">
+				<div class="portrait-ring animate-fade-up relative mb-5 overflow-hidden rounded-2xl">
+					<img
+						src={`${base}/portrait.webp`}
+						alt={prefs.locale === 'ar' ? PROFILE.arabicName : PROFILE.name}
+						width="800"
+						height="1000"
+						class="h-80 w-full object-cover object-top sm:h-96"
+						onerror={(e) => {
+							(e.currentTarget as HTMLImageElement).src = `${base}/avatar.jpg`;
+						}}
+					/>
+					<div
+						class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent p-5 pt-16"
+					>
+						<p class="text-lg font-bold text-white">
+							{prefs.locale === 'ar' ? PROFILE.arabicName : PROFILE.name}
+						</p>
+						<p class="font-mono-tech text-xs text-white/80" dir="ltr">
+							{PROFILE.handle} · Systems & Full-Stack
+						</p>
+					</div>
+					<span
+						class="animate-float font-mono-tech absolute top-4 end-4 rounded-full bg-black/45 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur"
+						dir="ltr">Go · TypeScript · Edge</span
+					>
+				</div>
 				<div class="surface-card overflow-hidden rounded-2xl">
 					<!-- Profile Strip -->
 					<div class="flex items-center justify-between gap-4 border-b border-[var(--border)] p-4 sm:p-5">
@@ -205,6 +227,16 @@
 					<p class="mt-1 text-xs font-medium text-[var(--text-muted)]">{stat.label}</p>
 				</div>
 			{/each}
+		</div>
+
+		<div class="mt-10 overflow-hidden border-y border-[var(--border)] py-3" dir="ltr" aria-hidden="true">
+			<div class="marquee-track font-mono-tech text-xs font-semibold tracking-wider text-[var(--text-dim)] uppercase">
+				{#each [0, 1] as copy (copy)}
+					{#each ['Go', 'SvelteKit 3', 'TypeScript', 'Hono', 'Cloudflare D1', 'Better Auth', 'Drizzle', 'PostgreSQL', 'Playwright', 'Alchemy', 'Arabic RTL', 'AI Products'] as tech (tech)}
+						<span>{tech}</span><span class="text-[var(--accent)]">✦</span>
+					{/each}
+				{/each}
+			</div>
 		</div>
 	</div>
 </section>
