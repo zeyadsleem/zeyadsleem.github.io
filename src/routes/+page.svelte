@@ -36,7 +36,7 @@
 			problem: { en: 'Clinics and salons lose bookings to phone tag and no-shows, and most booking tools ignore Arabic.', ar: 'العيادات والصالونات بتخسر حجوزات بسبب التليفونات وعدم الحضور، وأغلب أدوات الحجز بتتجاهل العربي.' },
 			built: { en: 'A public booking page with real availability, an AI receptionist that answers from the business’s own data and creates bookings, plus a full dashboard for appointments, clients, services and staff.', ar: 'صفحة حجز عامة بمواعيد حقيقية، وموظف استقبال ذكي بيرد من بيانات الشغل نفسه وبيعمل الحجز، ولوحة كاملة للمواعيد والعملاء والخدمات والفريق.' },
 			result: { en: 'Live today with a public demo anyone can try. Conflicting bookings are rejected automatically.', ar: 'شغال النهارده وله نسخة تجريبية عامة أي حد يقدر يجرّبها. الحجز المتعارض بيترفض تلقائيًا.' } },
-		{ id: 'delivery', num: '02', img: { ar: DELIVERY_IMG, en: DELIVERY_EN_IMG }, imgMobile: { ar: DELIVERY_MOBILE_IMG, en: DELIVERY_EN_MOBILE_IMG }, live: 'https://deleveryplatform-site-prod-admdupw26y2cf2au.zeyadsleem1.workers.dev', repo: 'https://github.com/zeyadsleem/delevery-platform',
+		{ id: 'delivery', num: '02', img: { ar: DELIVERY_IMG, en: DELIVERY_EN_IMG }, imgMobile: { ar: DELIVERY_MOBILE_IMG, en: DELIVERY_EN_MOBILE_IMG }, live: 'https://deleveryplatform-site-prod-o2ywtnuvyj6ukuuu.zeyadsleem1.workers.dev', repo: 'https://github.com/zeyadsleem/delevery-platform',
 			name: { en: 'Delivery Platform', ar: 'منصة التوصيل' },
 			tag: { en: 'Shipments, couriers & money — one operations system', ar: 'شحنات ومندوبين وفلوس — نظام تشغيل واحد' },
 			sum: { en: 'Dispatch, courier app, settlements and an audited money ledger.', ar: 'توزيع، تطبيق مندوب، تسويات، ودفتر فلوس موثق.' },
