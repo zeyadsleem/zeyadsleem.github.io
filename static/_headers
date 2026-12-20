@@ -1,0 +1,21 @@
+# Cloudflare Pages security + caching headers.
+# CSP is report-only first (per stack plan): observe violations before
+# enforcing. GitHub Pages cannot set headers, so this applies to
+# zeyadsleem.pages.dev; the meta referrer policy in app.html covers both.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://avatars.githubusercontent.com; font-src 'self' data:; connect-src 'self'; media-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+
+/_app/immutable/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets-gen/*
+  Cache-Control: public, max-age=604800
+
+/projects/*
+  Cache-Control: public, max-age=604800

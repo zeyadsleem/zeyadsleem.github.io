@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { ArrowRight, Copy, Globe, Layers, Search, SunMoon } from '@lucide/svelte';
-	import { PROFILE } from '$lib/i18n/content';
-	import { prefs } from '$lib/state/preferences.svelte';
+	import { PROFILE } from '#lib/i18n/content.ts';
+	import { prefs } from '#lib/state/preferences.svelte.ts';
 
 	interface PaletteItem {
 		id: string;

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import '$lib/fonts.css';
+	import '#lib/fonts.css';
 	import '../app.css';
 	import { onMount } from 'svelte';
 	// Critical hero faces, preloaded so the name/title/body paint in the real

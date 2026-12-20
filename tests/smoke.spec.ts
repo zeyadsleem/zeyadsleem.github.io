@@ -1,0 +1,84 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+test("home loads with one-line name and no horizontal overflow", async ({ page }) => {
+  await page.goto("/");
+  await expect(page).toHaveTitle(/Zeyad Sleem/);
+  const h1 = page.locator("h1.name");
+  await expect(h1).toBeVisible();
+  // Arabic name stays on one line at mobile widths (EN stacks by design).
+  await page.getByRole("button", { name: "عربي", exact: true }).click();
+  const box = await h1.boundingBox();
+  expect(box).not.toBeNull();
+  const fontSize = await h1.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+  if ((page.viewportSize()?.width ?? 1280) <= 640) {
+    expect(box!.height).toBeLessThan(fontSize * 1.6);
+  }
+  await page.getByRole("button", { name: "EN", exact: true }).click();
+  // No horizontal scroll at this viewport (320-414 mobile + 1280 desktop).
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
+});
+
+test("Arabic RTL toggle switches lang/dir and persists", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "عربي", exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "ar");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("lang", "ar");
+  await page.getByRole("button", { name: "EN", exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
+});
+
+test("project dialog opens without layout shift of the page behind it", async ({ page }) => {
+  await page.goto("/");
+  const before = await page.evaluate(() => document.documentElement.clientWidth);
+  await page.locator(".work-card").first().scrollIntoViewIfNeeded();
+  // The details trigger lives in the card footer.
+  const details = page.locator(".work-card").first().getByRole("button").first();
+  if (await details.count()) {
+    await details.click();
+    await expect(page.locator("dialog[open]")).toBeVisible();
+    const after = await page.evaluate(() => document.documentElement.clientWidth);
+    expect(after).toBe(before);
+  }
+});
+
+test("no serious or critical accessibility violations", async ({ page }) => {
+  await page.goto("/");
+  const results = await new AxeBuilder({ page }).analyze();
+  const serious = results.violations.filter(
+    (v) => v.impact === "serious" || v.impact === "critical",
+  );
+  expect(
+    serious,
+    serious.map((v) => `${v.id}: ${v.help} (${v.nodes.length} nodes)`).join("\n"),
+  ).toEqual([]);
+});
+
+test("responsive 320-414 + CLS stays at zero", async ({ page }) => {
+  await page.addInitScript(() => {
+    (window as unknown as { __cls: number }).__cls = 0;
+    new PerformanceObserver((list) => {
+      for (const e of list.getEntries()) {
+        const s = e as PerformanceEntry & { value: number; hadRecentInput: boolean };
+        if (!s.hadRecentInput) (window as unknown as { __cls: number }).__cls += s.value;
+      }
+    }).observe({ type: "layout-shift", buffered: true });
+  });
+  for (const width of [320, 360, 390, 414]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow, `overflow at ${width}px`).toBeLessThanOrEqual(0);
+  }
+  const cls = await page.evaluate(() => (window as unknown as { __cls: number }).__cls);
+  expect(cls).toBeLessThan(0.01);
+});

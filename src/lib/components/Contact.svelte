@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { ArrowUpRight, Check, Copy, Mail, Send } from '@lucide/svelte';
-	import { PROFILE } from '$lib/i18n/content';
-	import { prefs } from '$lib/state/preferences.svelte';
+	import { PROFILE } from '#lib/i18n/content.ts';
+	import { prefs } from '#lib/state/preferences.svelte.ts';
 
 	const section = $derived(prefs.copy.contact);
 	let selectedOptionId = $state('fullstack');
@@ -113,7 +113,7 @@
 
 					<div class="mt-5 grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label={section.scopeHeading}>
 						{#each section.options as option (option.id)}
-							{@const isSelected = selectedOptionId === option.id}
+							{const isSelected = $derived(selectedOptionId === option.id)}
 							<button
 								type="button"
 								role="radio"

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { ArrowUpRight, Layers, Code2 } from '@lucide/svelte';
-	import { prefs } from '$lib/state/preferences.svelte';
-	import { MAWID_IMG, NOOR_IMG, DELIVERY_IMG, BEEKING_IMG } from '$lib/assets/images';
+	import { prefs } from '#lib/state/preferences.svelte.ts';
+	import { MAWID_IMG, NOOR_IMG, DELIVERY_IMG, BEEKING_IMG } from '#lib/assets/images.ts';
 
 	const section = $derived(prefs.copy.featured);
 

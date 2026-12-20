@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { ArrowUpRight, CheckCircle2, Code2, X } from '@lucide/svelte';
-	import { prefs } from '$lib/state/preferences.svelte';
+	import { prefs } from '#lib/state/preferences.svelte.ts';
 
 	const study = $derived(prefs.activeCase);
 	const labels = $derived(prefs.copy.featured);

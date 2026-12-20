@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Cpu, Globe, Layers, ShieldCheck } from '@lucide/svelte';
-	import { prefs } from '$lib/state/preferences.svelte';
+	import { prefs } from '#lib/state/preferences.svelte.ts';
 
 	const section = $derived(prefs.copy.capabilities);
 
@@ -29,7 +29,7 @@
 		<!-- Capability Domains -->
 		<div class="mt-12 grid gap-5 md:grid-cols-2">
 			{#each section.domains as domain (domain.id)}
-				{@const Icon = domainIcons[domain.id as keyof typeof domainIcons] ?? Cpu}
+				{const Icon = $derived(domainIcons[domain.id as keyof typeof domainIcons] ?? Cpu)}
 				<div class="surface-card rounded-2xl p-6">
 					<div class="flex items-start gap-3.5">
 						<div

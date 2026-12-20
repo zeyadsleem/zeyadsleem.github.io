@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { ArrowUp } from '@lucide/svelte';
-	import { PROFILE } from '$lib/i18n/content';
-	import { prefs } from '$lib/state/preferences.svelte';
+	import { PROFILE } from '#lib/i18n/content.ts';
+	import { prefs } from '#lib/state/preferences.svelte.ts';
 
 	const footer = $derived(prefs.copy.footer);
 	const year = new Date().getFullYear();

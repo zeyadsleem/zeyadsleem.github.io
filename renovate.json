@@ -1,0 +1,39 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "labels": ["dependencies"],
+  "packageRules": [
+    {
+      "description": "Group the SvelteKit/Vite+ toolchain so majors land together",
+      "groupName": "sveltekit-vite-toolchain",
+      "matchPackageNames": [
+        "@sveltejs/**",
+        "svelte",
+        "svelte-check",
+        "vite",
+        "vite-plus",
+        "@voidzero-dev/**",
+        "vitest",
+        "typescript"
+      ]
+    },
+    {
+      "description": "Group Tailwind",
+      "groupName": "tailwind",
+      "matchPackageNames": ["tailwindcss", "@tailwindcss/**"]
+    },
+    {
+      "automerge": true,
+      "description": "Automerge patch devDependency updates",
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["patch"]
+    },
+    {
+      "allowedVersions": "<7",
+      "description": "Pin TypeScript to 6.x until the Kit/Vite+ stack certifies 7.x",
+      "matchPackageNames": ["typescript"]
+    }
+  ],
+  "schedule": ["before 6am on monday"],
+  "timezone": "Africa/Cairo"
+}

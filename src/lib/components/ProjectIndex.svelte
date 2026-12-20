@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { ArrowUpRight, Code2 } from '@lucide/svelte';
-	import type { ProjectCategory } from '$lib/i18n/content';
-	import { prefs } from '$lib/state/preferences.svelte';
+	import type { ProjectCategory } from '#lib/i18n/content.ts';
+	import { prefs } from '#lib/state/preferences.svelte.ts';
 
 	const directory = $derived(prefs.copy.directory);
 	let activeFilter = $state<ProjectCategory>('all');

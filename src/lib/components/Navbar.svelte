@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Command, Globe, Menu, Moon, Sun, X } from '@lucide/svelte';
-	import { prefs } from '$lib/state/preferences.svelte';
-	import { PROFILE } from '$lib/i18n/content';
+	import { prefs } from '#lib/state/preferences.svelte.ts';
+	import { PROFILE } from '#lib/i18n/content.ts';
 
 	let mobileOpen = $state(false);
 	const t = $derived(prefs.copy.nav);
