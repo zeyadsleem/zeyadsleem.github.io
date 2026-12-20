@@ -167,3 +167,19 @@ img{max-width:100%}
 }
 @media(max-width:640px){.brand{white-space:nowrap;font-size:.95rem}.theme-btn{white-space:nowrap;padding:.45rem .8rem;border-radius:999px}.nav-in{gap:.6rem}.hero-meta{gap:.35rem 1rem}}
 @media(max-width:430px){.nav-links a{display:none!important}.brand{font-size:.88rem}}
+
+/* language pill + full RTL */
+.lang-pill{display:inline-flex;align-items:center;gap:2px;background:var(--chip);border:1px solid var(--line2);border-radius:999px;padding:3px}
+.lang-pill button{background:none;border:0;color:var(--muted);border-radius:999px;padding:.3rem .7rem;cursor:pointer;font:inherit;font-size:.85rem;font-weight:700;line-height:1.2}
+.lang-pill button.active{background:var(--ink);color:var(--bg)}
+html[dir='rtl'] body{font-family:'Tajawal','Segoe UI',system-ui,sans-serif}
+html[dir='rtl'] .display{font-family:'Cairo',sans-serif;letter-spacing:0;text-transform:none;line-height:1.15}
+html[dir='rtl'] .mono{font-family:'Tajawal',sans-serif;letter-spacing:0;text-transform:none;font-size:.85rem;font-weight:600}
+html[dir='rtl'] .brand,html[dir='rtl'] .hero-title,html[dir='rtl'] .case-sub,html[dir='rtl'] .cap h3,html[dir='rtl'] .principle h4,html[dir='rtl'] .metric b,html[dir='rtl'] .case-metrics b,html[dir='rtl'] .about-facts b{font-family:'Cairo',sans-serif}
+html[dir='rtl'] .hero-shade{background:linear-gradient(260deg,color-mix(in srgb,var(--bg) 96%,transparent) 30%,color-mix(in srgb,var(--bg) 70%,transparent) 58%,color-mix(in srgb,var(--bg) 22%,transparent))}
+html[dir='rtl'] .about-shade{background:linear-gradient(270deg,var(--bg2) 22%,transparent 88%)}
+html[dir='rtl'] .portrait-frame-wrap::before{transform:translate(-14px,14px)}
+html[dir='rtl'] .index-row:hover h3{transform:translateX(-10px)}
+html[dir='rtl'] .case-metrics span,html[dir='rtl'] .about-facts span{letter-spacing:0;text-transform:none}
+@media(max-width:640px){.nav-links{gap:.5rem}.lang-pill button{padding:.28rem .55rem;font-size:.8rem}.theme-btn{padding:.4rem .65rem;font-size:.8rem}}
+@media(max-width:380px){.brand{font-size:.82rem}.lang-pill button{padding:.25rem .45rem}}

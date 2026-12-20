@@ -27,10 +27,5 @@
 	});
 </script>
 
-<svelte:head>
-	<title>Zeyad Sleem — Systems & Full-Stack Engineer</title>
-	<meta name="description" content="Zeyad Sleem builds resilient Go backends, edge-first SvelteKit products, and the Arabic CS Library. Cairo, Egypt." />
-</svelte:head>
 
-<a href="#main" class="skip-link">Skip to main content</a>
 {@render children()}

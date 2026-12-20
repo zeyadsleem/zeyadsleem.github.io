@@ -248,7 +248,7 @@ export const CONTENT: Record<Locale, SiteCopy> = {
 				{
 					id: 'mawid',
 					number: '01',
-					title: 'Mawid | موعد',
+					title: 'Mawid',
 					subtitle: 'Arabic-First AI Booking + Client CRM SaaS',
 					role: 'Product Engineer (end-to-end)',
 					period: '2026',
@@ -284,7 +284,7 @@ export const CONTENT: Record<Locale, SiteCopy> = {
 				{
 					id: 'delevery-platform',
 					number: '02',
-					title: 'Delivery Platform | منصة التوصيل',
+					title: 'Delivery Platform',
 					subtitle: 'Logistics, Ledger & Courier System with Guarded Money Posts',
 					role: 'Systems & Full-Stack Engineer',
 					period: '2026',
@@ -320,7 +320,7 @@ export const CONTENT: Record<Locale, SiteCopy> = {
 				{
 					id: 'noor-quran',
 					number: '03',
-					title: 'Noor | نور',
+					title: 'Noor',
 					subtitle: 'Quran Teaching Platform — Packages, Live Lessons & Calendly-Style Booking',
 					role: 'Product Engineer (end-to-end)',
 					period: '2026',
@@ -744,7 +744,7 @@ export const CONTENT: Record<Locale, SiteCopy> = {
 	},
 	ar: {
 		meta: {
-			title: 'زياد سليم — مهندس برمجيات ونُظم Full-Stack',
+			title: 'زياد سليم — مهندس أنظمة وبرمجيات متكاملة',
 			description:
 				'زياد سليم — مهندس برمجيات متخصص في بناء خدمات Go عالية الاعتمادية، وتطبيقات TypeScript و SvelteKit على الحافة، ومؤسس المكتبة العربية لعلوم الحاسوب.'
 		},
@@ -831,7 +831,7 @@ export const CONTENT: Record<Locale, SiteCopy> = {
 				{
 					id: 'mawid',
 					number: '01',
-					title: 'موعد | Mawid',
+					title: 'موعد',
 					subtitle: 'منصة حجز وCRM بالذكاء الاصطناعي، عربي أولاً',
 					role: 'مهندس منتج من البداية للنهاية',
 					period: '2026',
@@ -903,7 +903,7 @@ export const CONTENT: Record<Locale, SiteCopy> = {
 				{
 					id: 'noor-quran',
 					number: '03',
-					title: 'نور | Noor',
+					title: 'نور',
 					subtitle: 'منصة تعليم قرآن: باقات وحصص مباشرة وحجز ذاتي',
 					role: 'مهندس منتج من البداية للنهاية',
 					period: '2026',
@@ -939,7 +939,7 @@ export const CONTENT: Record<Locale, SiteCopy> = {
 				{
 					id: 'beeking-etman-website',
 					number: '04',
-					title: 'مملكة النحل — متجر عتمان (Beeking)',
+					title: 'مملكة النحل عتمان الأصلي',
 					subtitle: 'منصة تجارة إلكترونية عربية أولاً على الحافة',
 					role: 'المهندس الرئيسي للواجهة والخلفية',
 					period: '2026',
@@ -984,7 +984,7 @@ export const CONTENT: Record<Locale, SiteCopy> = {
 				{
 					id: 'whatsapp-gateway',
 					number: '05',
-					title: 'بوابة واتساب متعددة المتاجر (WhatsApp Gateway)',
+					title: 'بوابة واتساب متعددة المتاجر',
 					subtitle: 'بنية مراسلة تراعي الخصوصية بلغة Go',
 					role: 'مهندس النُظم والواجهة الخلفية',
 					period: '2026',

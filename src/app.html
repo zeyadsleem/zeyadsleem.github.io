@@ -54,10 +54,9 @@
 					var params = new URLSearchParams(window.location.search);
 					var paramLang = params.get('lang');
 					var savedLang = localStorage.getItem('zs_locale');
-					var lang = paramLang === 'ar' || paramLang === 'en' ? paramLang : savedLang === 'ar' ? 'ar' : 'en';
+					var lang = paramLang === 'ar' || paramLang === 'en' ? paramLang : savedLang === 'ar' || savedLang === 'en' ? savedLang : (navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : 'en';
 					document.documentElement.lang = lang;
-					// Page copy is English-first; keep layout LTR (Arabic names are inline spans).
-					document.documentElement.dir = 'ltr';
+					document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
 				} catch (_) {}
 			})();
 		</script>
