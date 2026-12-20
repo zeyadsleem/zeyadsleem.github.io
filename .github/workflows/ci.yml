@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check-test-build:
+    name: vp check, svelte-check, unit, build, e2e smoke+a11y
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.23.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Vite+ lint/format
+        run: pnpm exec vp check
+      - name: Typecheck (svelte-check)
+        run: pnpm run check
+      - name: Unit tests
+        run: pnpm run test
+      - name: Build
+        run: pnpm run build
+      - name: Bundle budget + analysis
+        run: pnpm run analyze
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bundle-stats
+          path: bundle-stats.html
+          retention-days: 14
+          if-no-files-found: ignore
+      - name: Playwright smoke + a11y
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm run test:e2e
