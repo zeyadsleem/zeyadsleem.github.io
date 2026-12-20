@@ -1569,3 +1569,96 @@ html:has(dialog[open]) {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ===== wide-desktop balance: fill the viewport, no narrow column ===== */
+:root {
+  --container: min(1720px, calc(100% - clamp(2.5rem, 6vw, 8rem)));
+}
+.wrap,
+.hero-grid {
+  width: var(--container);
+}
+@media (min-width: 901px) {
+  body {
+    font-size: clamp(17px, 0.55vw + 12px, 19px);
+  }
+  .hero {
+    justify-content: center;
+  }
+  .hero-grid {
+    align-items: center;
+    gap: clamp(2.5rem, 5vw, 6rem);
+    padding-top: 7.5rem;
+    padding-bottom: 4.5rem;
+  }
+  h1.name {
+    font-size: clamp(4.5rem, 7.2vw, 9.5rem);
+  }
+  .hero-title {
+    font-size: clamp(1.3rem, 1.7vw, 2rem);
+    max-width: 42rem;
+  }
+  .hero-cta {
+    margin-bottom: 0;
+    margin-top: 2.2rem;
+  }
+  .portrait-col {
+    align-self: center;
+  }
+  .portrait-frame-wrap {
+    width: min(520px, 100%);
+  }
+  .portrait-frame {
+    height: min(80svh, 880px);
+  }
+  section {
+    padding: clamp(5rem, 7vw, 8.5rem) 0;
+  }
+  .sec-head {
+    margin-bottom: clamp(2.6rem, 4vw, 4.5rem);
+  }
+  .sec-head h2 {
+    font-size: clamp(2.6rem, 4.2vw, 5rem);
+  }
+  .work-list {
+    gap: clamp(2rem, 3vw, 3.5rem);
+  }
+  .work-card {
+    gap: clamp(2.4rem, 4vw, 4.5rem);
+    padding: clamp(1.6rem, 2.4vw, 2.6rem);
+  }
+  .work-body h3 {
+    font-size: clamp(2.1rem, 3vw, 3.6rem);
+  }
+  .cap-grid,
+  .more-grid {
+    gap: 1.5rem;
+  }
+  .cap {
+    padding: clamp(1.8rem, 2.6vw, 2.8rem);
+  }
+  .about-grid {
+    grid-template-columns: minmax(0, 60rem);
+  }
+  .about h2 {
+    font-size: clamp(2.4rem, 4vw, 4.6rem);
+  }
+  .about p {
+    max-width: 44rem;
+    font-size: 1.12rem;
+  }
+  .contact h2 {
+    font-size: clamp(3.2rem, 6vw, 7rem);
+  }
+  .nav-in {
+    height: 72px;
+  }
+}
+@media (max-width: 900px) {
+  .hero {
+    justify-content: center;
+  }
+  .hero-grid {
+    padding-bottom: 3rem;
+  }
+}
