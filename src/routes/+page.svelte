@@ -104,6 +104,15 @@
 		document.title = next === 'ar' ? 'زياد سليم — مهندس برمجيات' : 'Zeyad Sleem — Software Engineer';
 		try { localStorage.setItem('zs_locale', next); } catch {}
 	}
+	// Isolate numeric tokens (192, 18+, 75/75, 50–100+) so bidi reordering
+	// never moves signs or slashes inside Arabic text.
+	function nums(s: string): string {
+		return s
+			.replace(/&/g, '&amp;')
+			.replace(/</g, '&lt;')
+			.replace(/(\+?\d[\d.,]*(?:\s?[–—/-]\s?\+?\d[\d.,]*)?\+?%?)/g, '<bdi class="num">$1</bdi>');
+	}
+	const isNum = (s: string) => /^[\d+/%–—.,-]+$/.test(s);
 	async function copyEmail() {
 		try { await navigator.clipboard.writeText(PROFILE.email); copied = true; setTimeout(() => (copied = false), 2000); } catch {}
 	}
@@ -154,7 +163,7 @@
 		</div>
 		<div class="metrics">
 			<div class="wrap metrics-in">
-				{#each t.metrics as m}<div class="metric"><b>{m[0]}</b><span>{m[1]}</span></div>{/each}
+				{#each t.metrics as m}<div class="metric"><b class:num={isNum(m[0])}>{m[0]}</b><span>{m[1]}</span></div>{/each}
 			</div>
 		</div>
 	</div>
@@ -169,7 +178,7 @@
 		<div class="wrap">
 			<div class="sec-head" data-reveal>
 				<div>
-					<div class="mono eyebrow">{t.workEyebrow}</div>
+					<div class="mono eyebrow">{@html nums(t.workEyebrow)}</div>
 					<h2 class="display">{t.workH1}<br />{t.workH2}</h2>
 				</div>
 				<p>{t.workP}</p>
@@ -183,29 +192,29 @@
 								<source media="(max-width: 760px)" srcset={p.imgMobile} />
 								<img src={p.img} alt="{p.name[locale]} — {t.shot}" loading="lazy" width="1280" height="800" />
 							</picture>
-							<span class="media-tag mono">{p.num} · {p.name[locale]}</span>
+							<span class="media-tag mono"><bdi class="num">{p.num}</bdi> · {p.name[locale]}</span>
 						</a>
 						<div class="work-body">
-							<div class="mono case-num">{p.num} — {p.tag[locale]}</div>
+							<div class="mono case-num"><bdi class="num">{p.num}</bdi> — {p.tag[locale]}</div>
 							<h3 class="display">{p.name[locale]}</h3>
-							<p class="case-sum">{p.sum[locale]}</p>
+							<p class="case-sum">{@html nums(p.sum[locale])}</p>
 							<ul class="work-points">
 								{#each p.points[locale] as point}<li>{point}</li>{/each}
 							</ul>
 							<div class="case-metrics">
-								{#each p.metrics[locale] as m}<div><b>{m[0]}</b><span>{m[1]}</span></div>{/each}
+								{#each p.metrics[locale] as m}<div><b class:num={isNum(m[0])}>{m[0]}</b><span>{m[1]}</span></div>{/each}
 							</div>
 							<div class="work-actions">
 								<a class="btn btn-solid work-live" href={p.live} target="_blank" rel="noreferrer">{t.live}</a>
 								<button class="btn btn-ghost" onclick={(e) => (e.currentTarget.closest('.work-card')?.querySelector('dialog') as HTMLDialogElement).showModal()}>{t.details}</button>
-								<a class="work-code" href={p.repo} target="_blank" rel="noreferrer">{t.code} ↗</a>
+								<a class="work-code" href={p.repo} target="_blank" rel="noreferrer">{t.code} <span class="ext-arrow" aria-hidden="true">↗</span></a>
 							</div>
 							<dialog class="arch-dialog" aria-label="{p.name[locale]} — {t.details}">
 								<button class="arch-close" onclick={(e) => (e.currentTarget.closest('dialog') as HTMLDialogElement).close()} aria-label={t.close}>✕</button>
 								<h3 class="display">{p.name[locale]}</h3>
-								<h4>{t.challenge}</h4><p>{p.problem[locale]}</p>
-								<h4>{t.system}</h4><p>{p.built[locale]}</p>
-								<h4>{t.results}</h4><p>{p.result[locale]}</p>
+								<h4>{t.challenge}</h4><p>{@html nums(p.problem[locale])}</p>
+								<h4>{t.system}</h4><p>{@html nums(p.built[locale])}</p>
+								<h4>{t.results}</h4><p>{@html nums(p.result[locale])}</p>
 								<p class="dialog-actions"><a class="btn btn-solid" href={p.live} target="_blank" rel="noreferrer">{t.live}</a></p>
 							</dialog>
 						</div>
@@ -214,13 +223,13 @@
 			</div>
 
 			<div class="more-block" data-reveal>
-				<div class="mono eyebrow">{t.moreEyebrow}</div>
+				<div class="mono eyebrow">{@html nums(t.moreEyebrow)}</div>
 				<h2 class="display more-h">{t.moreH}</h2>
 				<div class="more-grid">
 					{#each more as m}
 						<a class="more-card" href={m.href} target="_blank" rel="noreferrer">
-							<h3>{m.name[locale]} <span aria-hidden="true">↗</span></h3>
-							<p>{m.sum[locale]}</p>
+							<h3>{m.name[locale]} <span class="ext-arrow" aria-hidden="true">↗</span></h3>
+							<p>{@html nums(m.sum[locale])}</p>
 						</a>
 					{/each}
 				</div>
@@ -232,7 +241,7 @@
 		<div class="wrap">
 			<div class="sec-head" data-reveal>
 				<div>
-					<div class="mono eyebrow">{t.capEyebrow}</div>
+					<div class="mono eyebrow">{@html nums(t.capEyebrow)}</div>
 					<h2 class="display">{t.capH1}<br />{t.capH2}</h2>
 				</div>
 				<p>{t.capP}</p>
@@ -240,7 +249,7 @@
 			<div class="cap-grid">
 				{#each caps as d, i}
 					<div class="cap" data-reveal>
-						<div class="mono eyebrow">0{i + 1}</div>
+						<div class="mono eyebrow"><bdi class="num">0{i + 1}</bdi></div>
 						<h3>{d.title[locale]}</h3>
 						<p class="tag">{d.tag[locale]}</p>
 						<ul>{#each d.items[locale] as item}<li>{item}</li>{/each}</ul>
@@ -249,7 +258,7 @@
 			</div>
 			<div class="principles" data-reveal>
 				{#each principles as p, i}
-					<div class="principle"><span class="mono eyebrow">0{i + 1}</span><h4>{p.title[locale]}</h4><p>{p.sum[locale]}</p></div>
+					<div class="principle"><span class="mono eyebrow"><bdi class="num">0{i + 1}</bdi></span><h4>{p.title[locale]}</h4><p>{p.sum[locale]}</p></div>
 				{/each}
 			</div>
 		</div>
@@ -261,10 +270,10 @@
 		<div class="wrap about-grid">
 			<div class="portrait-frame-wrap"><div class="portrait-frame"><img class="full" src={PORTRAIT_IMG} alt={t.portraitAlt} loading="lazy" width="1000" height="1000" /></div></div>
 			<div data-reveal>
-				<div class="mono eyebrow">{t.aboutEyebrow}</div>
+				<div class="mono eyebrow">{@html nums(t.aboutEyebrow)}</div>
 				<h2 class="display">{t.aboutH1}<br />{t.aboutH2}</h2>
 				<p>{t.aboutP1}</p>
-				<p>{t.aboutP2}</p>
+				<p>{@html nums(t.aboutP2)}</p>
 				<div class="about-facts">
 					{#each t.facts as f}<div><b>{f[0]}</b><span>{f[1]}</span></div>{/each}
 				</div>
@@ -274,14 +283,14 @@
 
 	<section id="contact" class="contact">
 		<div class="wrap" data-reveal>
-			<div class="mono eyebrow">{t.contactEyebrow}</div>
+			<div class="mono eyebrow">{@html nums(t.contactEyebrow)}</div>
 			<h2 class="display">{t.contactH1}<br /><em>{t.contactH2}</em></h2>
 			<p>{t.contactP}</p>
 			<div class="contact-actions">
 				<a class="btn btn-solid magnetic" href="mailto:{PROFILE.email}?subject={encodeURIComponent(t.subject)}">{t.emailMe}</a>
 				<button class="btn btn-ghost magnetic" onclick={copyEmail}>{copied ? t.copied : t.copy}</button>
-				<a class="btn btn-ghost magnetic" href={PROFILE.github} target="_blank" rel="noreferrer">GitHub ↗</a>
-				<a class="btn btn-ghost magnetic" href={PROFILE.x} target="_blank" rel="noreferrer">X / Twitter ↗</a>
+				<a class="btn btn-ghost magnetic" href={PROFILE.github} target="_blank" rel="noreferrer">GitHub <span class="ext-arrow" aria-hidden="true">↗</span></a>
+				<a class="btn btn-ghost magnetic" href={PROFILE.x} target="_blank" rel="noreferrer">X / Twitter <span class="ext-arrow" aria-hidden="true">↗</span></a>
 			</div>
 			<p class="mono" dir="ltr" style="color:var(--faint)">{PROFILE.email}</p>
 		</div>
@@ -290,7 +299,7 @@
 
 <footer>
 	<div class="wrap foot-in">
-		<span>{t.footer}</span>
+		<span>{@html nums(t.footer)}</span>
 		<span><a href="#top">{t.top}</a> · <a href={PROFILE.github} target="_blank" rel="noreferrer" dir="ltr">github.com/zeyadsleem</a></span>
 	</div>
 </footer>

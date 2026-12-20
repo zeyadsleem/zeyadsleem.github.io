@@ -1,6 +1,17 @@
 <script lang="ts">
+	import '$lib/fonts.css';
 	import '../app.css';
 	import { onMount } from 'svelte';
+	// Critical hero faces, preloaded so the name/title/body paint in the real
+	// font on first load (both languages: also makes the lang toggle instant).
+	import archivo300 from '@fontsource/archivo/files/archivo-latin-300-normal.woff2?url';
+	import archivo600 from '@fontsource/archivo/files/archivo-latin-600-normal.woff2?url';
+	import archivo800 from '@fontsource/archivo/files/archivo-latin-800-normal.woff2?url';
+	import cairo600 from '@fontsource/cairo/files/cairo-arabic-600-normal.woff2?url';
+	import cairo800 from '@fontsource/cairo/files/cairo-arabic-800-normal.woff2?url';
+	import tajawalAr400 from '@fontsource/tajawal/files/tajawal-arabic-400-normal.woff2?url';
+	import tajawalLat400 from '@fontsource/tajawal/files/tajawal-latin-400-normal.woff2?url';
+	const criticalFonts = [archivo800, archivo300, archivo600, cairo800, cairo600, tajawalAr400, tajawalLat400];
 	let { children } = $props();
 	onMount(() => {
 		const els = document.querySelectorAll('[data-reveal]');
@@ -27,5 +38,11 @@
 	});
 </script>
 
+
+<svelte:head>
+	{#each criticalFonts as href}
+		<link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" {href} />
+	{/each}
+</svelte:head>
 
 {@render children()}
