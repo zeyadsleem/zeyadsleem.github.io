@@ -58,7 +58,7 @@
 				</div>
 			</div>
 			<div class="portrait-col">
-				<img class="portrait" src={PORTRAIT_IMG} alt="Zeyad Sleem" width="900" height="900" />
+				<div class="portrait-frame-wrap"><div class="portrait-frame"><img class="portrait" src={PORTRAIT_IMG} alt="Zeyad Sleem" width="900" height="900" /></div></div>
 				<div class="portrait-tag"><b>@zeyadsleem</b><span>Go · TypeScript · SvelteKit</span></div>
 			</div>
 		</div>
@@ -181,7 +181,7 @@
 		<img class="about-bg" src={STUDIO_BG} alt="" aria-hidden="true" loading="lazy" />
 		<div class="about-shade"></div>
 		<div class="wrap about-grid">
-			<img class="full" src={PORTRAIT_IMG} alt="Zeyad Sleem" loading="lazy" width="900" height="900" />
+			<div class="portrait-frame-wrap"><div class="portrait-frame"><img class="full" src={PORTRAIT_IMG} alt="Zeyad Sleem" loading="lazy" width="900" height="900" /></div></div>
 			<div data-reveal>
 				<div class="mono eyebrow">04 — About</div>
 				<h2 class="display">Engineer first,<br />translator always</h2>
