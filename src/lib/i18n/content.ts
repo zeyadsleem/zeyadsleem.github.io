@@ -271,7 +271,7 @@ export const CONTENT: Record<Locale, SiteCopy> = {
             "Cloudflare Workers",
           ],
           repoUrl: "https://github.com/zeyadsleem/mawid-ai",
-          liveUrl: "https://mawid-site-prod-skiiizxy5wsdjfxi.zeyadsleem1.workers.dev",
+          liveUrl: "https://mawid.zeyadsleem1.workers.dev",
           architecture: {
             problem:
               "Service businesses in MENA lose bookings to phone tag and no-shows, while generic booking tools are English-first and weak on Arabic RTL.",
@@ -316,7 +316,7 @@ export const CONTENT: Record<Locale, SiteCopy> = {
             "PWA",
           ],
           repoUrl: "https://github.com/zeyadsleem/delevery-platform",
-          liveUrl: "https://deleveryplatform-site-prod-o2ywtnuvyj6ukuuu.zeyadsleem1.workers.dev",
+          liveUrl: "https://delivery.zeyadsleem1.workers.dev",
           architecture: {
             problem:
               "Money movements in logistics are race-prone: D1 has no interactive transactions, so read-balance-then-write lets two requests both post against the same custody.",
@@ -360,7 +360,7 @@ export const CONTENT: Record<Locale, SiteCopy> = {
             "Cloudflare Workers",
           ],
           repoUrl: "https://github.com/zeyadsleem/noor-quran",
-          liveUrl: "https://noor-site-prod-uftiftw3zhvvappy.zeyadsleem1.workers.dev",
+          liveUrl: "https://noor.zeyadsleem1.workers.dev",
           architecture: {
             problem:
               "Quran academies sell over WhatsApp with opaque pricing and manual scheduling; students cannot see a plan, a price, or book a slot themselves.",
@@ -884,7 +884,7 @@ export const CONTENT: Record<Locale, SiteCopy> = {
             "Cloudflare Workers",
           ],
           repoUrl: "https://github.com/zeyadsleem/mawid-ai",
-          liveUrl: "https://mawid-site-prod-skiiizxy5wsdjfxi.zeyadsleem1.workers.dev",
+          liveUrl: "https://mawid.zeyadsleem1.workers.dev",
           architecture: {
             problem:
               "الأنشطة الخدمية في المنطقة تخسر حجوزات بسبب المكالمات وعدم الحضور، وأدوات الحجز العامة إنجليزية أولاً وضعيفة في دعم العربية.",
@@ -929,7 +929,7 @@ export const CONTENT: Record<Locale, SiteCopy> = {
             "PWA",
           ],
           repoUrl: "https://github.com/zeyadsleem/delevery-platform",
-          liveUrl: "https://deleveryplatform-site-prod-o2ywtnuvyj6ukuuu.zeyadsleem1.workers.dev",
+          liveUrl: "https://delivery.zeyadsleem1.workers.dev",
           architecture: {
             problem:
               "حركات المال في اللوجستيات معرضة للسباق: D1 بلا معاملات تفاعلية، فقراءة الرصيد ثم كتابته تسمح لطلبين بالترحيل على نفس العهدة.",
@@ -973,7 +973,7 @@ export const CONTENT: Record<Locale, SiteCopy> = {
             "Cloudflare Workers",
           ],
           repoUrl: "https://github.com/zeyadsleem/noor-quran",
-          liveUrl: "https://noor-site-prod-uftiftw3zhvvappy.zeyadsleem1.workers.dev",
+          liveUrl: "https://noor.zeyadsleem1.workers.dev",
           architecture: {
             problem:
               "أكاديميات القرآن تبيع عبر واتساب بأسعار غامضة وجدولة يدوية، فلا يرى الطالب خطة ولا سعراً ولا يستطيع الحجز بنفسه.",
