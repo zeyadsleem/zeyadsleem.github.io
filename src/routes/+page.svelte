@@ -43,7 +43,7 @@
 			problem: { en: 'Delivery money is where systems break: two people posting against the same cash at once, and no record of who did what.', ar: 'فلوس التوصيل هي نقطة كسر الأنظمة: اتنين بيخصموا من نفس العهدة في نفس اللحظة، ومفيش سجل مين عمل إيه.' },
 			built: { en: 'Guards inside every money write so the losing request writes nothing, an audit record saved with each movement, corrections by reversal instead of editing, and an offline courier app.', ar: 'حماية جوه كل عملية فلوس فالطلب الخاسر ما بيكتبش حاجة، وسجل تدقيق بيتحفظ مع كل حركة، وتصحيح بالعكس بدل التعديل، وتطبيق مندوب يشتغل من غير نت.' },
 			result: { en: 'All gates green: 75 unit tests, 59 browser tests, and 145 responsive checks across 29 screens.', ar: 'كل الفحوصات خضراء: 75 اختبار وحدة و59 اختبار متصفح و145 فحص ريسبونسيف على 29 شاشة.' } },
-		{ id: 'noor', num: '03', img: { ar: NOOR_IMG, en: NOOR_EN_IMG }, imgMobile: { ar: NOOR_MOBILE_IMG, en: NOOR_EN_MOBILE_IMG }, live: 'https://noor-site-prod-opughpuwy6b5lt74.zeyadsleem1.workers.dev', repo: 'https://github.com/zeyadsleem/noor-quran',
+		{ id: 'noor', num: '03', img: { ar: NOOR_IMG, en: NOOR_EN_IMG }, imgMobile: { ar: NOOR_MOBILE_IMG, en: NOOR_EN_MOBILE_IMG }, live: 'https://noor-site-prod-uftiftw3zhvvappy.zeyadsleem1.workers.dev', repo: 'https://github.com/zeyadsleem/noor-quran',
 			name: { en: 'Noor', ar: 'نور' },
 			tag: { en: 'Quran teaching platform with self-booking', ar: 'منصة تعليم قرآن بحجز ذاتي' },
 			sum: { en: 'Clear EGP packages, booking in the student’s timezone, daily memorization progress.', ar: 'باقات واضحة بالجنيه، حجز بتوقيت الطالب، ومتابعة حفظ يومية.' },

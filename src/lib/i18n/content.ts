@@ -360,7 +360,7 @@ export const CONTENT: Record<Locale, SiteCopy> = {
             "Cloudflare Workers",
           ],
           repoUrl: "https://github.com/zeyadsleem/noor-quran",
-          liveUrl: "https://noor-site-prod-opughpuwy6b5lt74.zeyadsleem1.workers.dev",
+          liveUrl: "https://noor-site-prod-uftiftw3zhvvappy.zeyadsleem1.workers.dev",
           architecture: {
             problem:
               "Quran academies sell over WhatsApp with opaque pricing and manual scheduling; students cannot see a plan, a price, or book a slot themselves.",
@@ -973,7 +973,7 @@ export const CONTENT: Record<Locale, SiteCopy> = {
             "Cloudflare Workers",
           ],
           repoUrl: "https://github.com/zeyadsleem/noor-quran",
-          liveUrl: "https://noor-site-prod-opughpuwy6b5lt74.zeyadsleem1.workers.dev",
+          liveUrl: "https://noor-site-prod-uftiftw3zhvvappy.zeyadsleem1.workers.dev",
           architecture: {
             problem:
               "أكاديميات القرآن تبيع عبر واتساب بأسعار غامضة وجدولة يدوية، فلا يرى الطالب خطة ولا سعراً ولا يستطيع الحجز بنفسه.",
