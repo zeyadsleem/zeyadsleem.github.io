@@ -161,9 +161,9 @@ export const PROFILE = {
 export const CONTENT: Record<Locale, SiteCopy> = {
 	en: {
 		meta: {
-			title: 'Zeyad Sleem — Systems & Full-Stack Engineer',
+			title: 'Zeyad Sleem — Software Engineer',
 			description:
-				'Systems & Full-Stack Engineer building resilient Go backends, edge-first TypeScript web applications, and open Arabic CS infrastructure.'
+				'Software engineer building complete web platforms from idea to launch: booking and payments, online stores, operations systems and dashboards, in Arabic and English.'
 		},
 		nav: {
 			work: 'Case Studies',
@@ -744,9 +744,9 @@ export const CONTENT: Record<Locale, SiteCopy> = {
 	},
 	ar: {
 		meta: {
-			title: 'زياد سليم — مهندس أنظمة وبرمجيات متكاملة',
+			title: 'زياد سليم — مهندس برمجيات',
 			description:
-				'زياد سليم — مهندس برمجيات متخصص في بناء خدمات Go عالية الاعتمادية، وتطبيقات TypeScript و SvelteKit على الحافة، ومؤسس المكتبة العربية لعلوم الحاسوب.'
+				'مهندس برمجيات أبني منصات ويب متكاملة من الفكرة للإطلاق: حجز ومدفوعات، متاجر إلكترونية، أنظمة تشغيل ولوحات تحكم، بالعربي والإنجليزي.'
 		},
 		nav: {
 			work: 'دراسات الحالة',
