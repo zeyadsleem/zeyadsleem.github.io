@@ -51,7 +51,7 @@
 				</div>
 				<h1 class="name display anim d2">Zeyad<span class="thin">Sleem</span></h1>
 				<p class="hero-title anim d3">Systems &amp; Full-Stack Engineer — <em>Go backends, edge TypeScript, Arabic-first products.</em></p>
-				<p class="hero-sentence anim d4">I design and ship production systems end to end: multi-tenant Go services, type-safe SvelteKit apps on Cloudflare’s edge, and open Arabic computer-science infrastructure.</p>
+				<p class="hero-sentence anim d4">Production systems, end to end — Go services, edge SvelteKit apps, Arabic-first products.</p>
 				<div class="hero-cta anim d5">
 					<a class="btn btn-solid magnetic" href="#contact">Start a conversation →</a>
 					<a class="btn btn-ghost magnetic" href="#work">Selected work ↓</a>
@@ -86,7 +86,7 @@
 					<div class="mono eyebrow">01 — Selected work</div>
 					<h2 class="display">Built for<br />production</h2>
 				</div>
-				<p>Four shipped products with real users, real money guards, and test suites to prove it. Open any architecture note for the engineering underneath.</p>
+				<p>Four shipped products. Real users, real tests.</p>
 			</div>
 
 			{#each cases as c, i (c.id)}
@@ -98,25 +98,25 @@
 						<p class="case-sub">{c.subtitle}</p>
 						<p class="case-sum">{c.summary}</p>
 						<div class="case-metrics">
-							{#each c.metrics as m}<div><b>{m.value}</b><span>{m.label}</span></div>{/each}
+							{#each c.metrics.slice(0,3) as m}<div><b>{m.value}</b><span>{m.label}</span></div>{/each}
 						</div>
-						<div class="chips">{#each c.stack as s}<span class="chip">{s}</span>{/each}</div>
+						<div class="chips">{#each c.stack.slice(0,5) as s}<span class="chip">{s}</span>{/each}</div>
 						<div class="case-links">
 							{#if c.liveUrl}<a class="live" href={c.liveUrl} target="_blank" rel="noreferrer">Live site ↗</a>{/if}
 							{#if c.repoUrl}<a href={c.repoUrl} target="_blank" rel="noreferrer">GitHub ↗</a>{/if}
 						</div>
-						<details class="arch">
-							<summary>Architecture notes</summary>
-							<h4>The challenge</h4><p>{c.architecture.problem}</p>
-							<h4>The system</h4><p>{c.architecture.solution}</p>
-							<h4>Data flow</h4>
-							<ul>{#each c.architecture.pipeline as p}<li>{p}</li>{/each}</ul>
-							<h4>Key decisions</h4>
-							<ul>{#each c.architecture.decisions as p}<li>{p}</li>{/each}</ul>
-						</details>
+						<button class="arch-btn" onclick={(e) => (e.currentTarget.nextElementSibling as HTMLDialogElement).showModal()}>Architecture notes</button>
+					<dialog class="arch-dialog" aria-label="{d.name} architecture notes">
+						<button class="arch-close" onclick={(e) => (e.currentTarget.closest('dialog') as HTMLDialogElement).close()} aria-label="Close">✕</button>
+						<h3 class="display">{d.name}</h3>
+						<h4>The challenge</h4><p>{c.architecture.problem}</p>
+						<h4>The system</h4><p>{c.architecture.solution}</p>
+						<h4>Key decisions</h4>
+						<ul>{#each c.architecture.decisions.slice(0,4) as p}<li>{p}</li>{/each}</ul>
+					</dialog>
 					</div>
 					<div class="case-media" class:phone={d.phone}>
-						<img src={d.img} alt="{d.name} product screenshot" loading="lazy" />
+						<img src={d.img} alt="{d.name} product screenshot" loading="lazy" width="1280" height="800" />
 						<span class="media-tag mono">{d.name} — live product</span>
 					</div>
 				</article>
@@ -132,7 +132,7 @@
 					<div class="mono eyebrow">02 — Systems & open source</div>
 					<h2 class="display">Also in<br />the index</h2>
 				</div>
-				<p>Infrastructure and open knowledge: a privacy-first Go gateway, and the Arabic CS Library used by readers across the region.</p>
+				<p>Infrastructure and open knowledge.</p>
 			</div>
 			{#each extra as c, i (c.id)}
 				<a class="index-row" href={c.liveUrl ?? c.repoUrl} target="_blank" rel="noreferrer" data-reveal>
@@ -142,7 +142,7 @@
 						<p>{c.summary}</p>
 						<p class="mono" style="color:var(--faint);margin-top:.7rem">{c.metrics.map((m) => `${m.value} ${m.label}`).join('  ·  ')}</p>
 					</span>
-					<img class="index-thumb" src={i === 0 ? GRID_BG : STUDIO_BG} alt="" loading="lazy" />
+					<img class="index-thumb" src={i === 0 ? GRID_BG : STUDIO_BG} alt="" loading="lazy" width="640" height="400" />
 				</a>
 			{/each}
 		</div>
@@ -156,7 +156,7 @@
 					<div class="mono eyebrow">03 — Capabilities</div>
 					<h2 class="display">The right tool,<br />held to standard</h2>
 				</div>
-				<p>Failure modes, schema design, and keyboard accessibility matter as much as visual polish.</p>
+				<p>Built to standard, not just to look good.</p>
 			</div>
 			<div class="cap-grid">
 				{#each en.capabilities.domains as d, i (d.id)}
@@ -164,7 +164,7 @@
 						<div class="mono eyebrow">0{i + 1}</div>
 						<h3>{d.title}</h3>
 						<p class="tag">{d.tagline}</p>
-						<ul>{#each d.items as item}<li>{item}</li>{/each}</ul>
+						<ul>{#each d.items.slice(0,3) as item}<li>{item}</li>{/each}</ul>
 					</div>
 				{/each}
 			</div>
@@ -185,8 +185,8 @@
 			<div data-reveal>
 				<div class="mono eyebrow">04 — About</div>
 				<h2 class="display">Engineer first,<br />translator always</h2>
-				<p>I’m Zeyad Sleem, a systems and full-stack engineer in Cairo. I build Go services that respect privacy by design, SvelteKit products that run at the edge, and interfaces that feel native in both English and Arabic RTL.</p>
-				<p>Alongside client and product work, I created the Arabic CS Library — complete Arabic editions of 18+ foundational computer-science books and courses, so the next engineer can learn in their own language.</p>
+				<p>Systems &amp; full-stack engineer in Cairo. Go services, edge SvelteKit products, native English/Arabic RTL.</p>
+				<p>Creator of the Arabic CS Library — 18+ CS books in Arabic.</p>
 				<div class="about-facts">
 					<div><b>Cairo, EG</b><span>Based</span></div>
 					<div><b>Go · TS</b><span>Core languages</span></div>
@@ -201,7 +201,7 @@
 		<div class="wrap" data-reveal>
 			<div class="mono eyebrow">05 — Contact</div>
 			<h2 class="display">Let’s build<br /><em>something solid.</em></h2>
-			<p>Launching a product, hardening a Go backend, or building a fast bilingual web experience? One email is enough to start.</p>
+			<p>One email is enough to start.</p>
 			<div class="contact-actions">
 				<a class="btn btn-solid magnetic" href="mailto:{PROFILE.email}?subject=Project%20inquiry%20—%20Zeyad%20Sleem">Email me →</a>
 				<button class="btn btn-ghost magnetic" onclick={copyEmail}>{copied ? '✓ Copied' : 'Copy email'}</button>
