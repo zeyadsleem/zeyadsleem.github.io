@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://zeyadsleem.github.io/sitemap.xml
+Sitemap: https://zeyadsleem.pages.dev/sitemap.xml
