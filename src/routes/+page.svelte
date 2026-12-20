@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { PROFILE, type Locale } from '$lib/i18n/content';
-	import { HERO_BG, STUDIO_BG, MAWID_IMG, MAWID_MOBILE_IMG, DELIVERY_IMG, DELIVERY_MOBILE_IMG, NOOR_IMG, NOOR_MOBILE_IMG, BEEKING_IMG, BEEKING_MOBILE_IMG, PORTRAIT_IMG } from '$lib/assets/images';
+	import { HERO_BG, STUDIO_BG, MAWID_IMG, MAWID_MOBILE_IMG, DELIVERY_IMG, DELIVERY_MOBILE_IMG, NOOR_IMG, NOOR_MOBILE_IMG, BEEKING_IMG, BEEKING_MOBILE_IMG, PORTRAIT_IMG, MAWID_EN_IMG, MAWID_EN_MOBILE_IMG, DELIVERY_EN_IMG, DELIVERY_EN_MOBILE_IMG, NOOR_EN_IMG, NOOR_EN_MOBILE_IMG, BEEKING_EN_IMG, BEEKING_EN_MOBILE_IMG } from '$lib/assets/images';
 
 	let locale = $state<Locale>('en');
 	const T = {
@@ -28,13 +28,13 @@
 	const t = $derived(T[locale]);
 
 	type Project = {
-		id: string; num: string; img: string; imgMobile: string; live: string; repo: string;
+		id: string; num: string; img: Record<Locale, string>; imgMobile: Record<Locale, string>; live: string; repo: string;
 		name: Record<Locale, string>; tag: Record<Locale, string>; sum: Record<Locale, string>;
 		points: Record<Locale, string[]>; metrics: Record<Locale, [string, string][]>;
 		problem: Record<Locale, string>; built: Record<Locale, string>; result: Record<Locale, string>;
 	};
 	const projects: Project[] = [
-		{ id: 'mawid', num: '01', img: MAWID_IMG, imgMobile: MAWID_MOBILE_IMG, live: 'https://mawid-site-prod-skiiizxy5wsdjfxi.zeyadsleem1.workers.dev', repo: 'https://github.com/zeyadsleem/mawid-ai',
+		{ id: 'mawid', num: '01', img: { ar: MAWID_IMG, en: MAWID_EN_IMG }, imgMobile: { ar: MAWID_MOBILE_IMG, en: MAWID_EN_MOBILE_IMG }, live: 'https://mawid-site-prod-skiiizxy5wsdjfxi.zeyadsleem1.workers.dev', repo: 'https://github.com/zeyadsleem/mawid-ai',
 			name: { en: 'Mawid', ar: 'موعد' },
 			tag: { en: 'Booking + client management for clinics & salons', ar: 'حجز وإدارة عملاء للعيادات والصالونات' },
 			sum: { en: 'Clients book themselves online, an AI receptionist answers and books for them, and the business runs appointments and clients from one dashboard.', ar: 'العميل بيحجز بنفسه أونلاين، وموظف استقبال ذكي بيرد وبيحجز له، وصاحب الشغل بيدير المواعيد والعملاء من لوحة واحدة.' },
@@ -43,7 +43,7 @@
 			problem: { en: 'Clinics and salons lose bookings to phone tag and no-shows, and most booking tools ignore Arabic.', ar: 'العيادات والصالونات بتخسر حجوزات بسبب التليفونات وعدم الحضور، وأغلب أدوات الحجز بتتجاهل العربي.' },
 			built: { en: 'A public booking page with real availability, an AI receptionist that answers from the business’s own data and creates bookings, plus a full dashboard for appointments, clients, services and staff.', ar: 'صفحة حجز عامة بمواعيد حقيقية، وموظف استقبال ذكي بيرد من بيانات الشغل نفسه وبيعمل الحجز، ولوحة كاملة للمواعيد والعملاء والخدمات والفريق.' },
 			result: { en: 'Live today with a public demo anyone can try. Conflicting bookings are rejected automatically.', ar: 'شغال النهارده وله نسخة تجريبية عامة أي حد يقدر يجرّبها. الحجز المتعارض بيترفض تلقائيًا.' } },
-		{ id: 'delivery', num: '02', img: DELIVERY_IMG, imgMobile: DELIVERY_MOBILE_IMG, live: 'https://deleveryplatform-site-prod-admdupw26y2cf2au.zeyadsleem1.workers.dev', repo: 'https://github.com/zeyadsleem/delevery-platform',
+		{ id: 'delivery', num: '02', img: { ar: DELIVERY_IMG, en: DELIVERY_EN_IMG }, imgMobile: { ar: DELIVERY_MOBILE_IMG, en: DELIVERY_EN_MOBILE_IMG }, live: 'https://deleveryplatform-site-prod-admdupw26y2cf2au.zeyadsleem1.workers.dev', repo: 'https://github.com/zeyadsleem/delevery-platform',
 			name: { en: 'Delivery Platform', ar: 'منصة التوصيل' },
 			tag: { en: 'Shipments, couriers & money — one operations system', ar: 'شحنات ومندوبين وفلوس — نظام تشغيل واحد' },
 			sum: { en: 'Dispatch, courier app, merchant settlements and a money ledger where every movement is recorded and corrections are transparent.', ar: 'توزيع شحنات، تطبيق مندوب، تسويات تجار، ودفتر فلوس كل حركة فيه مسجلة والتصحيح فيه شفاف.' },
@@ -52,7 +52,7 @@
 			problem: { en: 'Delivery money is where systems break: two people posting against the same cash at once, and no record of who did what.', ar: 'فلوس التوصيل هي نقطة كسر الأنظمة: اتنين بيخصموا من نفس العهدة في نفس اللحظة، ومفيش سجل مين عمل إيه.' },
 			built: { en: 'Guards inside every money write so the losing request writes nothing, an audit record saved with each movement, corrections by reversal instead of editing, and an offline courier app.', ar: 'حماية جوه كل عملية فلوس فالطلب الخاسر ما بيكتبش حاجة، وسجل تدقيق بيتحفظ مع كل حركة، وتصحيح بالعكس بدل التعديل، وتطبيق مندوب يشتغل من غير نت.' },
 			result: { en: 'All gates green: 75 unit tests, 59 browser tests, and 145 responsive checks across 29 screens.', ar: 'كل الفحوصات خضراء: 75 اختبار وحدة و59 اختبار متصفح و145 فحص ريسبونسيف على 29 شاشة.' } },
-		{ id: 'noor', num: '03', img: NOOR_IMG, imgMobile: NOOR_MOBILE_IMG, live: 'https://noor-site-prod-opughpuwy6b5lt74.zeyadsleem1.workers.dev', repo: 'https://github.com/zeyadsleem/noor-quran',
+		{ id: 'noor', num: '03', img: { ar: NOOR_IMG, en: NOOR_EN_IMG }, imgMobile: { ar: NOOR_MOBILE_IMG, en: NOOR_EN_MOBILE_IMG }, live: 'https://noor-site-prod-opughpuwy6b5lt74.zeyadsleem1.workers.dev', repo: 'https://github.com/zeyadsleem/noor-quran',
 			name: { en: 'Noor', ar: 'نور' },
 			tag: { en: 'Quran teaching platform with self-booking', ar: 'منصة تعليم قرآن بحجز ذاتي' },
 			sum: { en: 'Clear packages in Egyptian pounds, lessons booked in the student’s own timezone, and a memorization plan with daily progress.', ar: 'باقات واضحة بالجنيه المصري، وحصص بتتحجز بتوقيت الطالب نفسه، وخطة حفظ بمتابعة يومية.' },
@@ -61,7 +61,7 @@
 			problem: { en: 'Quran teaching usually sells over chat with hidden prices and manual scheduling. Students can’t see a plan or book themselves.', ar: 'تعليم القرآن غالبًا بيتباع في الشات بأسعار مخفية وجدولة يدوية. الطالب مش شايف خطة ولا يقدر يحجز بنفسه.' },
 			built: { en: 'A complete platform for Sheikh Mohamed El Komy: tracks, a daily memorization plan, individual and group packages, live circles, and student/teacher dashboards.', ar: 'منصة كاملة للشيخ محمد الكومي: مسارات، خطة حفظ يومية، باقات فردية وجماعية، حلقات مباشرة، ولوحات للطالب والمعلم.' },
 			result: { en: 'Live with real booking, package balances, and a progress board students actually follow.', ar: 'شغالة بحجز حقيقي وأرصدة باقات ولوحة تقدم الطالب بيتبعها فعلًا.' } },
-		{ id: 'beeking', num: '04', img: BEEKING_IMG, imgMobile: BEEKING_MOBILE_IMG, live: 'https://beeking-etman-website.pages.dev/', repo: 'https://github.com/zeyadsleem/beeking-etman-website',
+		{ id: 'beeking', num: '04', img: { ar: BEEKING_IMG, en: BEEKING_EN_IMG }, imgMobile: { ar: BEEKING_MOBILE_IMG, en: BEEKING_EN_MOBILE_IMG }, live: 'https://beeking-etman-website.pages.dev/', repo: 'https://github.com/zeyadsleem/beeking-etman-website',
 			name: { en: 'Beeking Etman', ar: 'مملكة النحل عتمان الأصلي' },
 			tag: { en: 'A running honey store, Arabic-first', ar: 'متجر عسل شغال، عربي أولًا' },
 			sum: { en: 'A real store with 192 products, cart and checkout, in Arabic and English — redesigned simple, fast, and phone-first.', ar: 'متجر حقيقي بـ192 منتجًا وسلة ودفع، بالعربي والإنجليزي — اتعاد تصميمه بسيط وسريع وللموبايل أولًا.' },
@@ -189,8 +189,8 @@
 						<a class="work-media" href={p.live} target="_blank" rel="noreferrer" aria-label="{p.name[locale]} — {t.live}">
 							<span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></span>
 							<picture>
-								<source media="(max-width: 760px)" srcset={p.imgMobile} />
-								<img src={p.img} alt="{p.name[locale]} — {t.shot}" loading="lazy" width="1280" height="800" />
+								<source media="(max-width: 760px)" srcset={p.imgMobile[locale]} />
+								<img src={p.img[locale]} alt="{p.name[locale]} — {t.shot}" loading="lazy" width="1280" height="800" />
 							</picture>
 							<span class="media-tag mono"><bdi class="num">{p.num}</bdi> · {p.name[locale]}</span>
 						</a>
