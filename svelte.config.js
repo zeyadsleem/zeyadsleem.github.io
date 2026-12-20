@@ -13,7 +13,12 @@ const config = {
 			strict: true
 		}),
 		paths: {
-			base: process.env.BASE_PATH ?? ''
+			// User site (zeyadsleem.github.io) is served from the root: no base
+			// path. Ignoring BASE_PATH on purpose — the deploy workflow's
+			// conditional always evaluated to /zeyadsleem.github.io ('' is falsy
+			// in GitHub expressions), which broke absolute asset URLs such as
+			// the font preloads.
+			base: ''
 		}
 	}
 };
