@@ -9,3 +9,7 @@ test-results
 playwright-report
 bundle-stats.html
 .wrangler
+
+# Desloppify local state
+.desloppify/
+scorecard.png
