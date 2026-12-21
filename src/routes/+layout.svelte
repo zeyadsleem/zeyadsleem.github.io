@@ -2,6 +2,7 @@
 	import '#lib/fonts.css';
 	import '../app.css';
 	import { onMount } from 'svelte';
+	import { registerPortfolioTools } from '#lib/webmcp.ts';
 	// Critical hero faces, preloaded so the name/title/body paint in the real
 	// font on first load (both languages: also makes the lang toggle instant).
 	import archivo300 from '@fontsource/archivo/files/archivo-latin-300-normal.woff2?url';
@@ -14,6 +15,9 @@
 	const criticalFonts = [archivo800, archivo300, archivo600, cairo800, cairo600, tajawalAr400, tajawalLat400];
 	let { children } = $props();
 	onMount(() => {
+		// WebMCP: expose safe portfolio tools to visiting AI agents
+		// (no-op where document.modelContext is unavailable).
+		const stopWebMcp = registerPortfolioTools();
 		const els = document.querySelectorAll('[data-reveal]');
 		const io = new IntersectionObserver(
 			(entries) => {
@@ -34,7 +38,10 @@
 				el.addEventListener('pointerleave', () => { el.style.transform = ''; });
 			});
 		}
-		return () => io.disconnect();
+		return () => {
+			io.disconnect();
+			stopWebMcp();
+		};
 	});
 </script>
 

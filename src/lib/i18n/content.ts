@@ -293,7 +293,7 @@ export const CONTENT: Record<Locale, SiteCopy> = {
         {
           id: "delevery-platform",
           number: "02",
-          title: "Delivery Platform",
+          title: "Wasl",
           subtitle: "Logistics, Ledger & Courier System with Guarded Money Posts",
           role: "Systems & Full-Stack Engineer",
           period: "2026",
@@ -316,7 +316,7 @@ export const CONTENT: Record<Locale, SiteCopy> = {
             "PWA",
           ],
           repoUrl: "https://github.com/zeyadsleem/delevery-platform",
-          liveUrl: "https://delivery.zeyadsleem1.workers.dev",
+          liveUrl: "https://delivery.zeyadsleem1.workers.dev/login",
           architecture: {
             problem:
               "Money movements in logistics are race-prone: D1 has no interactive transactions, so read-balance-then-write lets two requests both post against the same custody.",
@@ -906,7 +906,7 @@ export const CONTENT: Record<Locale, SiteCopy> = {
         {
           id: "delevery-platform",
           number: "02",
-          title: "منصة التوصيل | Delivery Platform",
+          title: "وصل | Wasl",
           subtitle: "نظام لوجستيات وقيود ومندوبين بحراس مال داخل البيان",
           role: "مهندس نُظم وFull-Stack",
           period: "2026",
@@ -929,7 +929,7 @@ export const CONTENT: Record<Locale, SiteCopy> = {
             "PWA",
           ],
           repoUrl: "https://github.com/zeyadsleem/delevery-platform",
-          liveUrl: "https://delivery.zeyadsleem1.workers.dev",
+          liveUrl: "https://delivery.zeyadsleem1.workers.dev/login",
           architecture: {
             problem:
               "حركات المال في اللوجستيات معرضة للسباق: D1 بلا معاملات تفاعلية، فقراءة الرصيد ثم كتابته تسمح لطلبين بالترحيل على نفس العهدة.",
