@@ -29,6 +29,16 @@
     <p>{@html nums(project.built[locale])}</p>
     <h4>{t.results}</h4>
     <p>{@html nums(project.result[locale])}</p>
+    <h4>{t.gallery}</h4>
+    <div class="gallery-strip">
+      {#each project.gallery as g (g.caption.en)}
+        <figure class="gallery-item">
+          <img src={g.desktop} alt="{project.name[locale]} — {g.caption[locale]}" loading="lazy" decoding="async" width="960" height="600" />
+          <img class="gallery-mobile" src={g.mobile} alt="{project.name[locale]} — {g.caption[locale]}" loading="lazy" decoding="async" width="390" height="844" />
+          <figcaption>{g.caption[locale]}</figcaption>
+        </figure>
+      {/each}
+    </div>
     <p class="dialog-actions">
       <a class="btn btn-solid" href={project.live} target="_blank" rel="noreferrer">{t.live}</a>
     </p>

@@ -874,6 +874,35 @@ html[dir="rtl"] .portrait-frame-wrap::before {
 .dialog-actions {
   margin-top: 1.4rem;
 }
+.gallery-strip {
+  display: grid;
+  gap: 1.4rem;
+  margin-top: 0.8rem;
+}
+.gallery-item {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 110px;
+  gap: 0.7rem;
+  align-items: start;
+}
+.gallery-item img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line2);
+  border-radius: 12px;
+}
+.gallery-item figcaption {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+@media (max-width: 560px) {
+  .gallery-item {
+    grid-template-columns: 1fr 84px;
+  }
+}
 .more-block {
   margin-top: 4.5rem;
 }

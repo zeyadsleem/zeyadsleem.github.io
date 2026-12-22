@@ -18,6 +18,48 @@ import {
   NOOR_IMG,
   NOOR_MOBILE_IMG,
 } from "#lib/assets/images.ts";
+import {
+  MAWID_HOME_DESKTOP,
+  MAWID_HOME_MOBILE,
+  MAWID_BOOKING_DESKTOP,
+  MAWID_BOOKING_MOBILE,
+  MAWID_DASHBOARD_DESKTOP,
+  MAWID_DASHBOARD_MOBILE,
+  MAWID_APPOINTMENTS_DESKTOP,
+  MAWID_APPOINTMENTS_MOBILE,
+  MAWID_CLIENTS_DESKTOP,
+  MAWID_CLIENTS_MOBILE,
+  WASL_LOGIN_DESKTOP,
+  WASL_LOGIN_MOBILE,
+  WASL_HOME_DESKTOP,
+  WASL_HOME_MOBILE,
+  WASL_APPS_DESKTOP,
+  WASL_APPS_MOBILE,
+  WASL_SHIPMENTS_DESKTOP,
+  WASL_SHIPMENTS_MOBILE,
+  WASL_DISPATCH_DESKTOP,
+  WASL_DISPATCH_MOBILE,
+  NOOR_HOME_DESKTOP,
+  NOOR_HOME_MOBILE,
+  NOOR_PRICING_DESKTOP,
+  NOOR_PRICING_MOBILE,
+  NOOR_BOOK_DESKTOP,
+  NOOR_BOOK_MOBILE,
+  NOOR_PLAN_DESKTOP,
+  NOOR_PLAN_MOBILE,
+  NOOR_DASHBOARD_DESKTOP,
+  NOOR_DASHBOARD_MOBILE,
+  BEEKING_HOME_DESKTOP,
+  BEEKING_HOME_MOBILE,
+  BEEKING_HONEY_DESKTOP,
+  BEEKING_HONEY_MOBILE,
+  BEEKING_VIP_DESKTOP,
+  BEEKING_VIP_MOBILE,
+  BEEKING_TOOLS_DESKTOP,
+  BEEKING_TOOLS_MOBILE,
+  BEEKING_CART_DESKTOP,
+  BEEKING_CART_MOBILE,
+} from "#lib/assets/galleries.ts";
 import type { Locale } from "#lib/i18n/content.ts";
 
 export type Project = {
@@ -33,6 +75,7 @@ export type Project = {
   problem: Record<Locale, string>;
   built: Record<Locale, string>;
   result: Record<Locale, string>;
+  gallery: { caption: Record<Locale, string>; desktop: string; mobile: string }[];
 };
 export const PROJECTS: Project[] = [
   {
@@ -63,6 +106,33 @@ export const PROJECTS: Project[] = [
       en: "Live today with a public demo anyone can try. Conflicting bookings are rejected automatically.",
       ar: "شغال النهارده وله نسخة تجريبية عامة أي حد يقدر يجرّبها. الحجز المتعارض بيترفض تلقائيًا.",
     },
+    gallery: [
+      {
+        caption: { ar: "الصفحة الرئيسية", en: "Home" },
+        desktop: MAWID_HOME_DESKTOP,
+        mobile: MAWID_HOME_MOBILE,
+      },
+      {
+        caption: { ar: "صفحة الحجز", en: "Booking page" },
+        desktop: MAWID_BOOKING_DESKTOP,
+        mobile: MAWID_BOOKING_MOBILE,
+      },
+      {
+        caption: { ar: "لوحة التحكم", en: "Dashboard" },
+        desktop: MAWID_DASHBOARD_DESKTOP,
+        mobile: MAWID_DASHBOARD_MOBILE,
+      },
+      {
+        caption: { ar: "المواعيد", en: "Appointments" },
+        desktop: MAWID_APPOINTMENTS_DESKTOP,
+        mobile: MAWID_APPOINTMENTS_MOBILE,
+      },
+      {
+        caption: { ar: "العملاء", en: "Clients" },
+        desktop: MAWID_CLIENTS_DESKTOP,
+        mobile: MAWID_CLIENTS_MOBILE,
+      },
+    ],
   },
   {
     id: "wasl",
@@ -92,6 +162,33 @@ export const PROJECTS: Project[] = [
       en: "All gates green: 75 unit tests, 59 browser tests, and 145 responsive checks across 29 screens.",
       ar: "كل الفحوصات خضراء: 75 اختبار وحدة و59 اختبار متصفح و145 فحص ريسبونسيف على 29 شاشة.",
     },
+    gallery: [
+      {
+        caption: { ar: "تسجيل الدخول", en: "Login" },
+        desktop: WASL_LOGIN_DESKTOP,
+        mobile: WASL_LOGIN_MOBILE,
+      },
+      {
+        caption: { ar: "الرئيسية", en: "Home" },
+        desktop: WASL_HOME_DESKTOP,
+        mobile: WASL_HOME_MOBILE,
+      },
+      {
+        caption: { ar: "التطبيقات", en: "Apps" },
+        desktop: WASL_APPS_DESKTOP,
+        mobile: WASL_APPS_MOBILE,
+      },
+      {
+        caption: { ar: "الشحنات", en: "Shipments" },
+        desktop: WASL_SHIPMENTS_DESKTOP,
+        mobile: WASL_SHIPMENTS_MOBILE,
+      },
+      {
+        caption: { ar: "التوزيع", en: "Dispatch" },
+        desktop: WASL_DISPATCH_DESKTOP,
+        mobile: WASL_DISPATCH_MOBILE,
+      },
+    ],
   },
   {
     id: "noor",
@@ -118,6 +215,33 @@ export const PROJECTS: Project[] = [
       en: "Live with real booking, package balances, and a progress board students actually follow.",
       ar: "شغالة بحجز حقيقي وأرصدة باقات ولوحة تقدم الطالب بيتبعها فعلًا.",
     },
+    gallery: [
+      {
+        caption: { ar: "الصفحة الرئيسية", en: "Home" },
+        desktop: NOOR_HOME_DESKTOP,
+        mobile: NOOR_HOME_MOBILE,
+      },
+      {
+        caption: { ar: "الباقات والأسعار", en: "Packages & pricing" },
+        desktop: NOOR_PRICING_DESKTOP,
+        mobile: NOOR_PRICING_MOBILE,
+      },
+      {
+        caption: { ar: "الحجز", en: "Booking" },
+        desktop: NOOR_BOOK_DESKTOP,
+        mobile: NOOR_BOOK_MOBILE,
+      },
+      {
+        caption: { ar: "خطة الحفظ", en: "Memorization plan" },
+        desktop: NOOR_PLAN_DESKTOP,
+        mobile: NOOR_PLAN_MOBILE,
+      },
+      {
+        caption: { ar: "لوحة الطالب", en: "Student dashboard" },
+        desktop: NOOR_DASHBOARD_DESKTOP,
+        mobile: NOOR_DASHBOARD_MOBILE,
+      },
+    ],
   },
   {
     id: "beeking",
@@ -144,6 +268,33 @@ export const PROJECTS: Project[] = [
       en: "Live store, green pipeline, and a design the owner can actually sell from.",
       ar: "متجر حي وخط نشر أخضر وتصميم صاحب الشغل يقدر يبيع منه فعلًا.",
     },
+    gallery: [
+      {
+        caption: { ar: "الصفحة الرئيسية", en: "Home" },
+        desktop: BEEKING_HOME_DESKTOP,
+        mobile: BEEKING_HOME_MOBILE,
+      },
+      {
+        caption: { ar: "متجر العسل", en: "Honey store" },
+        desktop: BEEKING_HONEY_DESKTOP,
+        mobile: BEEKING_HONEY_MOBILE,
+      },
+      {
+        caption: { ar: "قسم VIP", en: "VIP section" },
+        desktop: BEEKING_VIP_DESKTOP,
+        mobile: BEEKING_VIP_MOBILE,
+      },
+      {
+        caption: { ar: "أدوات النحالين", en: "Beekeeper tools" },
+        desktop: BEEKING_TOOLS_DESKTOP,
+        mobile: BEEKING_TOOLS_MOBILE,
+      },
+      {
+        caption: { ar: "السلة", en: "Cart" },
+        desktop: BEEKING_CART_DESKTOP,
+        mobile: BEEKING_CART_MOBILE,
+      },
+    ],
   },
 ];
 export const MORE_WORK = [
