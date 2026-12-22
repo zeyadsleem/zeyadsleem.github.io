@@ -42,9 +42,14 @@ test("project dialog opens without layout shift of the page behind it", async ({
   const details = page.locator(".work-card").first().getByRole("button").first();
   if (await details.count()) {
     await details.click();
-    await expect(page.locator("dialog[open]")).toBeVisible();
+    const dialog = page.getByRole("dialog").first();
+    await expect(dialog).toBeVisible();
     const after = await page.evaluate(() => document.documentElement.clientWidth);
     expect(after).toBe(before);
+    // UI SDK behavior: Escape closes and focus returns to the trigger.
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(details).toBeFocused();
   }
 });
 

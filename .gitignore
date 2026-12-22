@@ -13,3 +13,7 @@ bundle-stats.html
 # Desloppify local state
 .desloppify/
 scorecard.png
+
+screenshots/
+canva-work/
+.vite-hooks/

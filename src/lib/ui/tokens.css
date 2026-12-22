@@ -1,0 +1,51 @@
+/* Design tokens — single source for both themes.
+   Every text/background pair is gated >= 4.5:1 by tokens.test.ts. */
+:root,
+html[data-theme="dark"] {
+  --bg: #060c18;
+  --bg2: #0a1322;
+  --panel: #0d1729;
+  --ink: #e9edf4;
+  --muted: #9aa7ba;
+  --faint: #7d8ea6;
+  --line: rgba(180, 196, 220, 0.16);
+  --line2: rgba(180, 196, 220, 0.34);
+  --accent: #8fb4e3;
+  --accent-ink: #0a1526;
+  --chip: rgba(143, 180, 227, 0.1);
+  --hero-shade: linear-gradient(
+    100deg,
+    rgba(6, 12, 24, 0.96) 30%,
+    rgba(6, 12, 24, 0.7) 58%,
+    rgba(6, 12, 24, 0.22)
+  );
+  --frame-bg: linear-gradient(180deg, #12233d, #0a1526);
+  --frame-band: #1a2f4d;
+  --frame-line: rgba(143, 180, 227, 0.5);
+  --frame-offset: rgba(143, 180, 227, 0.3);
+  --shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+html[data-theme="light"] {
+  --bg: #eceef1;
+  --bg2: #e1e5eb;
+  --panel: #f7f8fa;
+  --ink: #0c1a2e;
+  --muted: #4c5a6e;
+  --faint: #55657a;
+  --line: rgba(18, 38, 66, 0.16);
+  --line2: rgba(18, 38, 66, 0.36);
+  --accent: #1d4e89;
+  --accent-ink: #f2f6fc;
+  --chip: rgba(29, 78, 137, 0.09);
+  --hero-shade: linear-gradient(
+    100deg,
+    rgba(236, 238, 241, 0.97) 32%,
+    rgba(236, 238, 241, 0.8) 58%,
+    rgba(236, 238, 241, 0.32)
+  );
+  --frame-bg: linear-gradient(180deg, #f5f8fc, #dde6f1);
+  --frame-band: #aec3da;
+  --frame-line: rgba(29, 78, 137, 0.4);
+  --frame-offset: rgba(29, 78, 137, 0.28);
+  --shadow: 0 30px 70px rgba(18, 38, 66, 0.18);
+}
