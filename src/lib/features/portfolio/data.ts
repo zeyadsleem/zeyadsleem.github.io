@@ -185,3 +185,32 @@ export const CAPABILITIES = [
     },
   },
 ];
+
+// Exhaustive truthful skills, mirroring Nafzly (20 tags) + Mostaql profile,
+// plus SvelteKit/Expo/GitHub/SQL which the platforms have no tags for.
+export const SKILLS = [
+  "TypeScript",
+  "JavaScript",
+  "Go",
+  "Node.js",
+  "React",
+  "Next.js",
+  "Svelte",
+  "SvelteKit",
+  "React Native",
+  "Expo",
+  "REST API",
+  "PostgreSQL",
+  "SQL",
+  "Docker",
+  "Git",
+  "GitHub",
+  "CI/CD",
+  "Cloudflare",
+  "Linux",
+  "Figma",
+  "UI/UX",
+  "AI integration",
+  "AI automation",
+  "Software testing",
+];

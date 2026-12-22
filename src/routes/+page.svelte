@@ -20,8 +20,8 @@
   <meta
     name="description"
     content={prefs.locale === "ar"
-      ? "مهندس برمجيات أبني منصات ويب متكاملة من الفكرة للإطلاق: حجز ومدفوعات، متاجر إلكترونية، أنظمة تشغيل ولوحات تحكم، بالعربي والإنجليزي."
-      : "Software engineer building complete web platforms from idea to launch: booking and payments, online stores, operations systems and dashboards, in Arabic and English."}
+      ? "مهندس برمجيات (FDE) أبني منصات ويب متكاملة من الفكرة للإطلاق: حجز ومدفوعات، متاجر إلكترونية، أنظمة تشغيل ولوحات تحكم، بالعربي والإنجليزي."
+      : "Software engineer (Forward Deployed Engineer) building complete web platforms from idea to launch: booking and payments, online stores, operations systems and dashboards, in Arabic and English."}
   />
 </svelte:head>
 

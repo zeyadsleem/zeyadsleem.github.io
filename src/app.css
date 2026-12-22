@@ -499,6 +499,27 @@ html[data-theme="light"] .about-bg {
     height: 440px;
   }
 }
+.skill-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0;
+  list-style: none;
+}
+.skill-chips li {
+  background: var(--chip);
+  color: var(--ink);
+  border: 1px solid var(--line2);
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.skills-h {
+  margin-top: 1.6rem;
+  font-size: 1rem;
+}
 .contact h2 {
   font-size: clamp(2.6rem, 7.5vw, 6rem);
   margin: 0.6rem 0 1.2rem;

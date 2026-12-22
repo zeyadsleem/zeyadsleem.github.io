@@ -23,10 +23,17 @@
       <a class="btn btn-ghost magnetic" href={PROFILE.github} target="_blank" rel="noreferrer"
         >GitHub <span class="ext-arrow" aria-hidden="true">↗</span></a
       >
+      <a class="btn btn-ghost magnetic" href={PROFILE.nafezly} target="_blank" rel="noreferrer"
+        >{t.nafezly} <span class="ext-arrow" aria-hidden="true">↗</span></a
+      >
+      <a class="btn btn-ghost magnetic" href={PROFILE.mostaql} target="_blank" rel="noreferrer"
+        >{t.mostaql} <span class="ext-arrow" aria-hidden="true">↗</span></a
+      >
       <a class="btn btn-ghost magnetic" href={PROFILE.x} target="_blank" rel="noreferrer"
         >X / Twitter <span class="ext-arrow" aria-hidden="true">↗</span></a
       >
     </div>
+    <p><a href={PROFILE.nafezlyService} target="_blank" rel="noreferrer">{t.service} <span class="ext-arrow" aria-hidden="true">↗</span></a></p>
     <p class="mono" dir="ltr" style="color:var(--faint)">{PROFILE.email}</p>
   </div>
 </section>

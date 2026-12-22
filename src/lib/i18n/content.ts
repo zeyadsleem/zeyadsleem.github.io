@@ -154,6 +154,9 @@ export const PROFILE = {
   handle: "@zeyadsleem",
   email: "zeyadsleem1@gmail.com",
   github: "https://github.com/zeyadsleem",
+  nafezly: "https://nafezly.com/u/zeyadsleem",
+  mostaql: "https://mostaql.com/u/zeyadsleem",
+  nafezlyService: "https://nafezly.com/service/122673",
   x: "https://x.com/zeyadsleem",
   locationTz: "Africa/Cairo",
 } as const;

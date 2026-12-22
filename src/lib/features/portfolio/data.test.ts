@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 import { COPY } from "./copy.ts";
-import { CAPABILITIES, MORE_WORK, PROJECTS } from "./data.ts";
+import { CAPABILITIES, MORE_WORK, PROJECTS, SKILLS } from "./data.ts";
 
 describe("portfolio feature data", () => {
   it("keeps exactly the 4 featured projects, no game", () => {
@@ -22,6 +22,10 @@ describe("portfolio feature data", () => {
       }
     }
     expect(CAPABILITIES).toHaveLength(4);
+    expect(SKILLS).toContain("SvelteKit");
+    expect(SKILLS).toContain("Expo");
+    expect(COPY.en.title).toContain("FDE");
+    expect(COPY.ar.service).toContain("$150");
   });
 
   it("positioning is job-title/outcomes in both locales", () => {
