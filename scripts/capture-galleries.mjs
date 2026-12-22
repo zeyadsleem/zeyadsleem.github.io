@@ -2,7 +2,9 @@ import { chromium } from "@playwright/test";
 import { mkdirSync } from "node:fs";
 const OUT = new URL("../screenshots/galleries/", import.meta.url).pathname;
 mkdirSync(OUT, { recursive: true });
-const browser = await chromium.launch();
+const browser = await chromium.launch({
+  proxy: process.env.https_proxy ? { server: process.env.https_proxy } : undefined,
+});
 const results = [];
 async function shot(page, app, name, device) {
   await page.waitForLoadState("networkidle").catch(() => {});
