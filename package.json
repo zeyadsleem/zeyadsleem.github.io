@@ -8,8 +8,8 @@
     "#lib/*": "./src/lib/*"
   },
   "scripts": {
-    "analyze": "ANALYZE=1 vp build && node scripts/bundle-report.mjs",
-    "build": "vp build",
+    "analyze": "node scripts/generate-icons.mjs && ANALYZE=1 vp build && node scripts/bundle-report.mjs",
+    "build": "node scripts/generate-icons.mjs && vp build",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "dev": "vp dev",
     "lint": "vp check",

@@ -17,3 +17,9 @@ scorecard.png
 screenshots/
 canva-work/
 .vite-hooks/
+
+# Generated at build time by scripts/generate-icons.mjs (text-only snapshot
+# push cannot carry binaries to GitHub; see that script for why).
+static/icon-192.png
+static/icon-512.png
+static/apple-touch-icon.png
