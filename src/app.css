@@ -18,8 +18,8 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   transition:
-    background 0.4s,
-    color 0.4s;
+    background 0.28s,
+    color 0.28s;
 }
 ::selection {
   background: var(--accent);
@@ -310,7 +310,7 @@ h1.name .thin {
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(34px);
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
@@ -326,22 +326,22 @@ h1.name .thin {
   }
 }
 .anim {
-  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: rise 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .d1 {
-  animation-delay: 0.08s;
+  animation-delay: 0.02s;
 }
 .d2 {
-  animation-delay: 0.18s;
+  animation-delay: 0.05s;
 }
 .d3 {
-  animation-delay: 0.3s;
+  animation-delay: 0.09s;
 }
 .d5 {
-  animation-delay: 0.55s;
+  animation-delay: 0.14s;
 }
 .portrait-col {
-  animation: fadein 1.2s ease both;
+  animation: fadein 0.32s ease both;
 }
 @keyframes scroll {
   to {
@@ -373,10 +373,10 @@ section {
 }
 [data-reveal] {
   opacity: 0;
-  transform: translateY(36px);
+  transform: translateY(22px);
   transition:
-    opacity 0.8s ease,
-    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+    opacity 0.32s ease,
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 [data-reveal].revealed {
   opacity: 1;
@@ -837,7 +837,7 @@ html[dir="rtl"] .portrait-frame-wrap::before {
   aspect-ratio: 16/10;
   object-fit: cover;
   object-position: top center;
-  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .work-card:hover .work-media img {
   transform: scale(1.03);
@@ -1194,5 +1194,130 @@ html:has(dialog[open]) {
   }
   .hero-grid {
     padding-bottom: 3rem;
+  }
+}
+
+/* ===== page transitions: fast (220-320ms), beautiful, Android-app feel =====
+   Native View Transitions API (see src/lib/ui/page-transition.ts). Section
+   jumps, the RTL<->LTR language flip, theme switch, SvelteKit route changes
+   and cross-document navigations all crossfade with a short directional
+   slide + subtle scale. Direction mirrors with dir: in LTR new content
+   arrives from the right, in RTL from the left. */
+@view-transition {
+  navigation: auto;
+}
+:root {
+  --vt-duration: 300ms;
+  --vt-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --vt-enter-x: 22px;
+  --vt-exit-x: -14px;
+}
+html[dir="rtl"] {
+  --vt-enter-x: -22px;
+  --vt-exit-x: 14px;
+}
+@keyframes vt-page-out {
+  to {
+    opacity: 0;
+    transform: translateX(var(--vt-exit-x)) scale(0.992);
+  }
+}
+@keyframes vt-page-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--vt-enter-x)) translateY(10px) scale(0.996);
+  }
+}
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+::view-transition-group(root) {
+  animation-duration: var(--vt-duration);
+  animation-timing-function: var(--vt-ease);
+}
+::view-transition-old(root) {
+  animation: vt-page-out 240ms var(--vt-ease) both;
+}
+::view-transition-new(root) {
+  animation: vt-page-in var(--vt-duration) var(--vt-ease) both;
+}
+/* Theme switch: pure crossfade, no slide (colors melt into each other). */
+html:active-view-transition-type(theme)::view-transition-old(root) {
+  animation: vt-fade-out 260ms ease both;
+}
+html:active-view-transition-type(theme)::view-transition-new(root) {
+  animation: vt-fade-in 280ms ease both;
+}
+/* The fixed nav stays put and morphs (its contents flip on locale change)
+   instead of sliding away with the page. */
+.nav {
+  view-transition-name: site-nav;
+}
+::view-transition-group(site-nav) {
+  animation-duration: var(--vt-duration);
+  animation-timing-function: var(--vt-ease);
+  z-index: 60;
+}
+::view-transition-old(site-nav) {
+  animation: vt-fade-out 220ms ease both;
+}
+::view-transition-new(site-nav) {
+  animation: vt-fade-in 260ms ease both;
+}
+/* Language flip: the hero portrait glides to its mirrored side. */
+html:active-view-transition-type(locale) .hero .portrait-frame {
+  view-transition-name: hero-portrait;
+}
+::view-transition-group(hero-portrait) {
+  animation-duration: var(--vt-duration);
+  animation-timing-function: var(--vt-ease);
+}
+::view-transition-old(hero-portrait),
+::view-transition-new(hero-portrait) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+/* Project dialog opens like a page sheet, fast. */
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+.arch-dialog[open] {
+  animation: dialog-in 260ms var(--vt-ease) both;
+}
+.arch-dialog::backdrop,
+.arch-backdrop {
+  animation: vt-fade-in 220ms ease both;
+}
+/* Fallback enter for browsers without View Transitions (section jumps). */
+@keyframes section-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.section-enter {
+  animation: section-enter 280ms var(--vt-ease) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  .arch-dialog[open],
+  .arch-dialog::backdrop,
+  .arch-backdrop,
+  .section-enter {
+    animation: none !important;
   }
 }

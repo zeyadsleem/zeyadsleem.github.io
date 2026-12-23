@@ -93,3 +93,35 @@ test("responsive 320-414 + CLS stays at zero", async ({ page }) => {
   const cls = await page.evaluate(() => (window as unknown as { __cls: number }).__cls);
   expect(cls).toBeLessThan(0.01);
 });
+
+test("section navigation transitions to the target and updates the hash", async ({ page }) => {
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  await page.evaluate(() => window.scrollTo(0, 0));
+  // Hero CTA (nav links are hidden at mobile widths).
+  await page.locator('.hero-cta a[href="#work"]').click();
+  await expect(page).toHaveURL(/#work$/);
+  await expect
+    .poll(() => page.evaluate(() => window.scrollY), { timeout: 3000 })
+    .toBeGreaterThan(100);
+  const workTop = await page.evaluate(
+    () => document.getElementById("work")!.getBoundingClientRect().top,
+  );
+  expect(Math.abs(workTop)).toBeLessThan(120);
+  // Language flip (RTL) still lands after its view transition.
+  await page.getByRole("button", { name: "عربي", exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await page.getByRole("button", { name: "EN", exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
+});
+
+test("reduced motion: section jump is instant, no view transition", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  await page.locator('.hero-cta a[href="#contact"]').click();
+  await expect(page).toHaveURL(/#contact$/);
+  await expect
+    .poll(() => page.evaluate(() => window.scrollY), { timeout: 3000 })
+    .toBeGreaterThan(100);
+});

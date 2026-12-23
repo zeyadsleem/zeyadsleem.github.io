@@ -16,6 +16,14 @@ import { PROFILE } from "#lib/i18n/content.ts";
  * without WebMCP simply skip registration.
  */
 
+// Language/theme toggles animate via a view transition, so the attribute
+// lands a frame or two after the click; wait briefly before reporting it.
+async function waitFor(check: () => boolean): Promise<void> {
+  for (let i = 0; i < 40 && !check(); i++) {
+    await new Promise((resolve) => setTimeout(resolve, 25));
+  }
+}
+
 export interface PortfolioProject {
   id: string;
   name: { en: string; ar: string };
@@ -159,8 +167,10 @@ export function buildPortfolioTools(): WebMCP.ModelContextTool[] {
         if (!(SECTIONS as readonly string[]).includes(section)) {
           return { error: `Unknown section: ${section}`, available: [...SECTIONS] };
         }
-        document.getElementById(section)?.scrollIntoView({ behavior: "smooth", block: "start" });
-        history.replaceState(null, "", `#${section}`);
+        // Same animated page transition a human gets from the nav links.
+        const link = document.querySelector<HTMLAnchorElement>(`a[href="#${section}"]`);
+        if (link) link.click();
+        else document.getElementById(section)?.scrollIntoView({ block: "start" });
         return { navigatedTo: section };
       },
     },
@@ -226,7 +236,7 @@ export function buildPortfolioTools(): WebMCP.ModelContextTool[] {
         required: ["language"],
       },
       annotations: { readOnlyHint: false },
-      execute: (input) => {
+      execute: async (input) => {
         const language = String((input as { language?: unknown }).language ?? "");
         if (language !== "ar" && language !== "en") {
           return { error: `Unknown language: ${language}`, available: ["ar", "en"] };
@@ -237,6 +247,7 @@ export function buildPortfolioTools(): WebMCP.ModelContextTool[] {
             ...document.querySelectorAll<HTMLButtonElement>(".lang-pill button"),
           ].find((b) => b.textContent?.trim() === label);
           button?.click();
+          await waitFor(() => document.documentElement.lang === language);
         }
         return { language: document.documentElement.lang, dir: document.documentElement.dir };
       },
@@ -254,13 +265,14 @@ export function buildPortfolioTools(): WebMCP.ModelContextTool[] {
         required: ["theme"],
       },
       annotations: { readOnlyHint: false },
-      execute: (input) => {
+      execute: async (input) => {
         const theme = String((input as { theme?: unknown }).theme ?? "");
         if (theme !== "light" && theme !== "dark") {
           return { error: `Unknown theme: ${theme}`, available: ["light", "dark"] };
         }
         if (document.documentElement.getAttribute("data-theme") !== theme) {
           document.querySelector<HTMLButtonElement>(".theme-btn")?.click();
+          await waitFor(() => document.documentElement.getAttribute("data-theme") === theme);
         }
         return { theme: document.documentElement.getAttribute("data-theme") };
       },
