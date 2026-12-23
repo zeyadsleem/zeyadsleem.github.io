@@ -3,6 +3,9 @@ import { expect, test } from "@playwright/test";
 
 test("home loads with one-line name and no horizontal overflow", async ({ page }) => {
   await page.goto("/");
+  // Wait for hydration: clicking the locale toggle before Svelte attaches
+  // handlers loses the click (mobile projects hit this race in CI).
+  await page.waitForLoadState("networkidle");
   await expect(page).toHaveTitle(/Zeyad Sleem/);
   const h1 = page.locator("h1.name");
   await expect(h1).toBeVisible();
@@ -24,10 +27,12 @@ test("home loads with one-line name and no horizontal overflow", async ({ page }
 
 test("Arabic RTL toggle switches lang/dir and persists", async ({ page }) => {
   await page.goto("/");
+  await page.waitForLoadState("networkidle");
   await page.getByRole("button", { name: "عربي", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "ar");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await page.reload();
+  await page.waitForLoadState("networkidle");
   await expect(page.locator("html")).toHaveAttribute("lang", "ar");
   await page.getByRole("button", { name: "EN", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
@@ -36,6 +41,7 @@ test("Arabic RTL toggle switches lang/dir and persists", async ({ page }) => {
 
 test("project dialog opens without layout shift of the page behind it", async ({ page }) => {
   await page.goto("/");
+  await page.waitForLoadState("networkidle");
   const before = await page.evaluate(() => document.documentElement.clientWidth);
   await page.locator(".work-card").first().scrollIntoViewIfNeeded();
   // The details trigger lives in the card footer.
