@@ -9,6 +9,7 @@
     DialogTitle,
     DialogTrigger,
   } from "@ui-sdk/svelte/dialog";
+  import { X } from "@lucide/svelte";
   import { nums } from "./bidi.ts";
   import type { Copy } from "#lib/features/portfolio/copy.ts";
   import type { Project } from "#lib/features/portfolio/data.ts";
@@ -21,7 +22,7 @@
   <DialogTrigger class="btn btn-ghost">{t.details}</DialogTrigger>
   <DialogBackdrop class="arch-backdrop" />
   <DialogContent class="arch-dialog" aria-label="{project.name[locale]} — {t.details}">
-    <DialogClose class="arch-close" aria-label={t.close}>✕</DialogClose>
+    <DialogClose class="arch-close" aria-label={t.close}><X size={16} aria-hidden="true" /></DialogClose>
     <DialogTitle class="display">{project.name[locale]}</DialogTitle>
     <h4>{t.challenge}</h4>
     <p>{@html nums(project.problem[locale])}</p>

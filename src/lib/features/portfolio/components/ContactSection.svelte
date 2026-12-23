@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { ArrowUpRight, Check, Copy, Mail } from "@lucide/svelte";
   import { PROFILE } from "#lib/i18n/content.ts";
   import { nums } from "#lib/ui/bidi.ts";
   import { COPY } from "../copy.ts";
@@ -15,25 +16,28 @@
     <div class="contact-actions">
       <a
         class="btn btn-solid magnetic"
-        href="mailto:{PROFILE.email}?subject={encodeURIComponent(t.subject)}">{t.emailMe}</a
+        href="mailto:{PROFILE.email}?subject={encodeURIComponent(t.subject)}"><Mail size={16} aria-hidden="true" />{t.emailMe}</a
       >
       <button class="btn btn-ghost magnetic" onclick={copyEmail}
-        >{prefs.copied ? t.copied : t.copy}</button
+        >{#if prefs.copied}<Check size={16} aria-hidden="true" />{t.copied}{:else}<Copy
+          size={16}
+          aria-hidden="true"
+        />{t.copy}{/if}</button
       >
       <a class="btn btn-ghost magnetic" href={PROFILE.github} target="_blank" rel="noreferrer"
-        >GitHub <span class="ext-arrow" aria-hidden="true">↗</span></a
+        >GitHub <ArrowUpRight class="ext-arrow" size={16} aria-hidden="true" /></a
       >
       <a class="btn btn-ghost magnetic" href={PROFILE.nafezly} target="_blank" rel="noreferrer"
-        >{t.nafezly} <span class="ext-arrow" aria-hidden="true">↗</span></a
+        >{t.nafezly} <ArrowUpRight class="ext-arrow" size={16} aria-hidden="true" /></a
       >
       <a class="btn btn-ghost magnetic" href={PROFILE.mostaql} target="_blank" rel="noreferrer"
-        >{t.mostaql} <span class="ext-arrow" aria-hidden="true">↗</span></a
+        >{t.mostaql} <ArrowUpRight class="ext-arrow" size={16} aria-hidden="true" /></a
       >
       <a class="btn btn-ghost magnetic" href={PROFILE.x} target="_blank" rel="noreferrer"
-        >X / Twitter <span class="ext-arrow" aria-hidden="true">↗</span></a
+        >X / Twitter <ArrowUpRight class="ext-arrow" size={16} aria-hidden="true" /></a
       >
     </div>
-    <p><a href={PROFILE.nafezlyService} target="_blank" rel="noreferrer">{t.service} <span class="ext-arrow" aria-hidden="true">↗</span></a></p>
+    <p><a href={PROFILE.nafezlyService} target="_blank" rel="noreferrer">{t.service} <ArrowUpRight class="ext-arrow" size={16} aria-hidden="true" /></a></p>
     <p class="mono" dir="ltr" style="color:var(--faint)">{PROFILE.email}</p>
   </div>
 </section>

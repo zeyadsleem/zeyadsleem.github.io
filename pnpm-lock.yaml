@@ -204,12 +204,12 @@ importers:
       '@lucide/svelte':
         specifier: ^1.94.0
         version: 1.94.0(svelte@5.62.0)
-      '@ui-sdk/core':
-        specifier: 0.1.0-beta.26
-        version: 0.1.0-beta.26
       '@ui-sdk/svelte':
         specifier: 0.1.0-beta.26
         version: 0.1.0-beta.26(@ui-sdk/core@0.1.0-beta.26)(svelte@5.62.0)
+      svelte-meta-tags:
+        specifier: ^5.0.3
+        version: 5.0.3(svelte@5.62.0)
     devDependencies:
       '@axe-core/playwright':
         specifier: ^4.14.1
@@ -1520,6 +1520,13 @@ packages:
     resolution: {integrity: sha512-xal3CZX1Xlo/k4ApwCFrHVACi9fBqJ7V+mwhBsuf/1IOKbBy098Fex+Wa/5QMubw09pSZ/u8EY8PWgevJsXp1A==}
     engines: {node: '>=6'}
 
+  schema-dts-lib@1.1.0:
+    resolution: {integrity: sha512-Nx00FDPHDimSENMznVpADeYUJDsqlMiO9wcs2S+giggNTm5+ruNkM4m9z9qCk6xUJT+ThDM3NxxpwfHfFk1G+Q==}
+    engines: {node: '>=14.0.0'}
+
+  schema-dts@2.1.0:
+    resolution: {integrity: sha512-Y/NvOvuJUZwrm+EmNqJF3M+bRufERJs1h5GJPLilUuK5D5b53ttU+XZgIjEFaAVRToh+ib+cQawFmxKC5Jt9ow==}
+
   sirv@3.0.2:
     resolution: {integrity: sha512-2wcC/oGxHis/BoHkkPwldgiPSYcpZK3JU28WoMVv55yHJgcZ8rlXvuG9iZggz+sU1d4bRgIGASwyWqjxu3FM0g==}
     engines: {node: '>=18'}
@@ -1554,6 +1561,11 @@ packages:
     peerDependencies:
       svelte: ^4.0.0 || ^5.0.0
       typescript: ^5.0.0 || ^6.0.0 || ^7.1.0
+
+  svelte-meta-tags@5.0.3:
+    resolution: {integrity: sha512-vdJXLnx0u6sXznzy3DSnQTMnBXiqL0YywM4HulrveKMEmQXhusJv5nzqaa6hxmz6BS4UYewon/UeI7qmxtW4pw==}
+    peerDependencies:
+      svelte: ^5.0.0
 
   svelte@5.62.0:
     resolution: {integrity: sha512-L1nb+G4M1A5+1K6SPoCyTlW7wXLnt8TtwZQ9s2bUFetWw1ydMzMFpjeQNuGPetUfkV54c4z9IBw1Yf/2ZrvIzA==}
@@ -2604,6 +2616,12 @@ snapshots:
     dependencies:
       mri: 1.2.0
 
+  schema-dts-lib@1.1.0: {}
+
+  schema-dts@2.1.0:
+    dependencies:
+      schema-dts-lib: 1.1.0
+
   sirv@3.0.2:
     dependencies:
       '@polka/url': 1.0.0-next.29
@@ -2643,6 +2661,11 @@ snapshots:
       typescript: 6.0.3
     transitivePeerDependencies:
       - picomatch
+
+  svelte-meta-tags@5.0.3(svelte@5.62.0):
+    dependencies:
+      schema-dts: 2.1.0
+      svelte: 5.62.0
 
   svelte@5.62.0:
     dependencies:

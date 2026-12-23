@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { ArrowDown, ArrowRight } from "@lucide/svelte";
   import { HERO_BG, PORTRAIT_IMG } from "#lib/assets/images.ts";
   import { COPY } from "../copy.ts";
   import { prefs } from "../preferences.svelte.ts";
@@ -17,8 +18,12 @@
       <h1 class="name display anim d2">{t.name1}<span class="thin">{t.name2}</span></h1>
       <p class="hero-title anim d3">{t.title} <em>{t.titleEm}</em></p>
       <div class="hero-cta anim d5">
-        <a class="btn btn-solid magnetic" href="#contact">{t.cta1}</a>
-        <a class="btn btn-ghost magnetic" href="#work">{t.cta2}</a>
+        <a class="btn btn-solid magnetic" href="#contact"
+          >{t.cta1}<ArrowRight class="ext-arrow" size={18} aria-hidden="true" /></a
+        >
+        <a class="btn btn-ghost magnetic" href="#work"
+          >{t.cta2}<ArrowDown size={18} aria-hidden="true" /></a
+        >
       </div>
     </div>
     <div class="portrait-col">

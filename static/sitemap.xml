@@ -1,9 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
   <url>
     <loc>https://zeyadsleem.pages.dev/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zeyadsleem.pages.dev/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zeyadsleem.pages.dev/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zeyadsleem.pages.dev/" />
+    <image:image>
+      <image:loc>https://zeyadsleem.pages.dev/og-image.png</image:loc>
+      <image:title>Zeyad Sleem — Software Engineer &amp; Forward Deployed Engineer (FDE)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://zeyadsleem.pages.dev/projects/mawid.webp</image:loc>
+      <image:title>Mawid — booking and client CRM platform</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://zeyadsleem.pages.dev/projects/delivery.webp</image:loc>
+      <image:title>Wasl — delivery operations platform</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://zeyadsleem.pages.dev/projects/beeking.webp</image:loc>
+      <image:title>مملكة النحل — online honey store</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://zeyadsleem.pages.dev/projects/noor.webp</image:loc>
+      <image:title>Noor — Quran teaching platform</image:title>
+    </image:image>
   </url>
 </urlset>

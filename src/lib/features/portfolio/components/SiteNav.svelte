@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { Moon, Sun } from "@lucide/svelte";
   import { COPY } from "../copy.ts";
   import { prefs, setLocale, toggleTheme } from "../preferences.svelte.ts";
 
@@ -24,9 +25,12 @@
           aria-pressed={prefs.locale === "en"}>EN</button
         ></span
       >
-      <button class="theme-btn" onclick={toggleTheme}
-        >{prefs.theme === "dark" ? t.light : t.dark}</button
-      >
+      <button class="theme-btn" onclick={toggleTheme}>
+        {#if prefs.theme === "dark"}<Sun size={16} aria-hidden="true" />{t.light}{:else}<Moon
+            size={16}
+            aria-hidden="true"
+          />{t.dark}{/if}
+      </button>
     </nav>
   </div>
 </header>

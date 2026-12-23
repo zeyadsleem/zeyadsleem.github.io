@@ -619,6 +619,9 @@ footer a:hover {
 }
 .arch-close {
   float: inline-end;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: none;
   border: 1px solid var(--line2);
   color: var(--ink);
@@ -861,6 +864,7 @@ html[dir="rtl"] .portrait-frame-wrap::before {
 .work-code {
   display: inline-flex;
   align-items: center;
+  gap: 0.35rem;
   white-space: nowrap;
   min-height: 52px;
   font-weight: 700;
@@ -1077,6 +1081,8 @@ html[dir="rtl"] .portrait-frame-wrap::before {
 /* external-link arrows mirror in RTL (↗ -> ↖) */
 .ext-arrow {
   display: inline-block;
+  flex: none;
+  vertical-align: -0.15em;
 }
 html[dir="rtl"] .ext-arrow {
   transform: scaleX(-1);

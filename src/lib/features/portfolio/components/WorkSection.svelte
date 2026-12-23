@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { ArrowUpRight } from "@lucide/svelte";
   import ProjectDialog from "#lib/ui/ProjectDialog.svelte";
   import SectionHead from "#lib/ui/SectionHead.svelte";
   import { nums } from "#lib/ui/bidi.ts";
@@ -43,11 +44,11 @@
             <p class="case-sum">{@html nums(p.sum[locale])}</p>
             <div class="work-actions">
               <a class="btn btn-solid work-live" href={p.live} target="_blank" rel="noreferrer"
-                >{t.live}</a
+                >{t.live}<ArrowUpRight class="ext-arrow" size={16} aria-hidden="true" /></a
               >
               <ProjectDialog project={p} {locale} {t} />
               <a class="work-code" href={p.repo} target="_blank" rel="noreferrer"
-                >{t.code} <span class="ext-arrow" aria-hidden="true">↗</span></a
+                >{t.code} <ArrowUpRight class="ext-arrow" size={16} aria-hidden="true" /></a
               >
             </div>
           </div>
@@ -61,7 +62,7 @@
       <div class="more-grid">
         {#each MORE_WORK as m (m.href)}
           <a class="more-card" href={m.href} target="_blank" rel="noreferrer">
-            <h3>{m.name[locale]} <span class="ext-arrow" aria-hidden="true">↗</span></h3>
+            <h3>{m.name[locale]} <ArrowUpRight class="ext-arrow" size={16} aria-hidden="true" /></h3>
             <p>{@html nums(m.sum[locale])}</p>
           </a>
         {/each}

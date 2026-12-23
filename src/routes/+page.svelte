@@ -8,22 +8,17 @@
   import SiteFooter from "#lib/features/portfolio/components/SiteFooter.svelte";
   import SiteNav from "#lib/features/portfolio/components/SiteNav.svelte";
   import WorkSection from "#lib/features/portfolio/components/WorkSection.svelte";
+  import { JsonLd, MetaTags } from "svelte-meta-tags";
   import { initPreferences, prefs } from "#lib/features/portfolio/preferences.svelte.ts";
+  import { jsonLd, seoMeta } from "#lib/features/portfolio/seo.ts";
 
   $effect(() => {
     initPreferences();
   });
 </script>
 
-<svelte:head>
-  <title>{prefs.locale === "ar" ? "زياد سليم — مهندس برمجيات" : "Zeyad Sleem — Software Engineer"}</title>
-  <meta
-    name="description"
-    content={prefs.locale === "ar"
-      ? "مهندس برمجيات (FDE) أبني منصات ويب متكاملة من الفكرة للإطلاق: حجز ومدفوعات، متاجر إلكترونية، أنظمة تشغيل ولوحات تحكم، بالعربي والإنجليزي."
-      : "Software engineer (Forward Deployed Engineer) building complete web platforms from idea to launch: booking and payments, online stores, operations systems and dashboards, in Arabic and English."}
-  />
-</svelte:head>
+<MetaTags {...seoMeta(prefs.locale)} />
+<JsonLd schema={jsonLd} />
 
 <SiteNav />
 <main id="main">

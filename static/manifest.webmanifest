@@ -1,16 +1,19 @@
 {
-  "name": "Zeyad Sleem — Software Engineer",
+  "name": "Zeyad Sleem — Software Engineer & Forward Deployed Engineer (FDE)",
   "short_name": "Zeyad Sleem",
-  "description": "Portfolio of Zeyad Sleem, a software engineer who builds complete web platforms from idea to launch and creator of the Arabic CS Library.",
+  "description": "Portfolio of Zeyad Sleem, software engineer (FDE) building complete web platforms from idea to launch, in Arabic and English.",
+  "id": "/",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#0A0C0F",
-  "theme_color": "#2DD4BF",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["business", "productivity"],
+  "background_color": "#060c18",
+  "theme_color": "#060c18",
   "icons": [
-    {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
-    }
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
 }

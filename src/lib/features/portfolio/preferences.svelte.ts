@@ -2,6 +2,7 @@
 // pre-paint script in app.html (saved choice > ?lang= > browser language);
 // initPreferences() adopts them after mount, toggles persist them.
 import { PROFILE, type Locale } from "#lib/i18n/content.ts";
+import { seoTitle } from "./seo.ts";
 
 export const prefs = $state<{ locale: Locale; theme: string; copied: boolean }>({
   locale: "en",
@@ -28,7 +29,7 @@ export function setLocale(next: Locale) {
   prefs.locale = next;
   document.documentElement.lang = next;
   document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
-  document.title = next === "ar" ? "زياد سليم — مهندس برمجيات" : "Zeyad Sleem — Software Engineer";
+  document.title = seoTitle(next);
   try {
     localStorage.setItem("zs_locale", next);
   } catch {}
