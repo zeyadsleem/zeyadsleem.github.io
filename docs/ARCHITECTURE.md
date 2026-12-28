@@ -44,7 +44,7 @@ ArrowUp, Sun/Moon, Mail/Copy/Check, X — no glyph/hand-drawn icons),
 svelte-meta-tags (MetaTags + JsonLd from features/portfolio/seo.ts:
 title/description/canonical/hreflang AR-EN/OG profile 1200x630
 self-hosted og-image.png/Twitter card/robots/JSON-LD
-Person+WebSite+ProfilePage, FDE presentation), Fontsource local fonts,
+Person+WebSite+ProfilePage, Software Engineer presentation), Fontsource local fonts,
 WebMCP safe tools, Vite+ (vp check/test/build), Playwright + axe e2e.
 SEO files: static/robots.txt, static/sitemap.xml (hreflang + image
 entries), static/manifest.webmanifest (192/512 icons, theme #060c18).

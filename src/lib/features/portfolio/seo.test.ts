@@ -2,11 +2,11 @@ import { describe, expect, it } from "vite-plus/test";
 import { jsonLd, OG_IMAGE, seoMeta, SITE_URL } from "./seo.ts";
 
 describe("seo meta (svelte-meta-tags props)", () => {
-  it("keeps FDE presentation in both locales", () => {
+  it("keeps Software Engineer presentation in both locales", () => {
     for (const locale of ["en", "ar"] as const) {
       const meta = seoMeta(locale);
-      expect(meta.title).toContain("FDE");
-      expect(meta.description).toContain("FDE");
+      expect(meta.title).not.toContain("FDE");
+      expect(meta.description).not.toContain("FDE");
       expect(meta.openGraph?.title).toBe(meta.title);
       expect(meta.twitter?.title).toBe(meta.title);
     }
@@ -34,11 +34,11 @@ describe("seo meta (svelte-meta-tags props)", () => {
     }
   });
 
-  it("JSON-LD graph is Person + WebSite + ProfilePage with FDE job title", () => {
+  it("JSON-LD graph is Person + WebSite + ProfilePage with Software Engineer job title", () => {
     const types = jsonLd["@graph"].map((n) => n["@type"]);
     expect(types).toEqual(["Person", "WebSite", "ProfilePage"]);
     const person = jsonLd["@graph"][0] as { jobTitle: string; sameAs: string[] };
-    expect(person.jobTitle).toContain("Forward Deployed Engineer");
+    expect(person.jobTitle).toBe("Software Engineer");
     expect(person.sameAs).toContain("https://github.com/zeyadsleem");
     expect(person.sameAs).toContain("https://nafezly.com/u/zeyadsleem");
     expect(person.sameAs).toContain("https://mostaql.com/u/zeyadsleem");

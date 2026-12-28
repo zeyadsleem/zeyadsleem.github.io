@@ -24,7 +24,7 @@ describe("portfolio feature data", () => {
     expect(CAPABILITIES).toHaveLength(4);
     expect(SKILLS).toContain("SvelteKit");
     expect(SKILLS).toContain("Expo");
-    expect(COPY.en.title).toContain("FDE");
+    expect(COPY.en.title).not.toContain("FDE");
     expect(COPY.ar.service).toContain("$150");
   });
 

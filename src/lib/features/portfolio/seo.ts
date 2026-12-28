@@ -11,20 +11,20 @@ export const OG_IMAGE = `${SITE_URL}og-image.png`;
 
 const COPY = {
   en: {
-    title: "Zeyad Sleem — Software Engineer & Forward Deployed Engineer (FDE)",
+    title: "Zeyad Sleem — Software Engineer",
     description:
-      "Software engineer (Forward Deployed Engineer — FDE) building complete web platforms from idea to launch: booking and payments, online stores, operations systems and dashboards, in Arabic and English.",
+      "Software engineer building complete web platforms from idea to launch: booking and payments, online stores, operations systems and dashboards, in Arabic and English.",
     ogLocale: "en_US",
     ogLocaleAlternate: "ar_EG",
-    imageAlt: "Zeyad Sleem — Software Engineer and Forward Deployed Engineer (FDE)",
+    imageAlt: "Zeyad Sleem — Software Engineer",
   },
   ar: {
-    title: "زياد سليم — مهندس برمجيات (Forward Deployed Engineer — FDE)",
+    title: "زياد سليم — مهندس برمجيات",
     description:
-      "مهندس برمجيات (FDE) أبني منصات ويب متكاملة من الفكرة للإطلاق: حجز ومدفوعات، متاجر إلكترونية، أنظمة تشغيل ولوحات تحكم، بالعربي والإنجليزي.",
+      "مهندس برمجيات أبني منصات ويب متكاملة من الفكرة للإطلاق: حجز ومدفوعات، متاجر إلكترونية، أنظمة تشغيل ولوحات تحكم، بالعربي والإنجليزي.",
     ogLocale: "ar_EG",
     ogLocaleAlternate: "en_US",
-    imageAlt: "زياد سليم — مهندس برمجيات (Forward Deployed Engineer — FDE)",
+    imageAlt: "زياد سليم — مهندس برمجيات",
   },
 } as const;
 
@@ -99,7 +99,7 @@ export const jsonLd = {
       alternateName: "زياد سليم",
       url: SITE_URL,
       image: OG_IMAGE,
-      jobTitle: "Software Engineer & Forward Deployed Engineer (FDE)",
+      jobTitle: "Software Engineer",
       email: `mailto:${PROFILE.email}`,
       address: { "@type": "PostalAddress", addressLocality: "Cairo", addressCountry: "EG" },
       sameAs: [PROFILE.github, PROFILE.x, PROFILE.nafezly, PROFILE.mostaql],
